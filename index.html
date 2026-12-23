@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linha Cruzada — Fórum independente</title>
+  <style>
+    :root {
+      --bg: #101216;
+      --panel: #191d23;
+      --panel2: #20252d;
+      --border: #303640;
+      --text: #d8dce2;
+      --muted: #89919d;
+      --accent: #a7b8c9;
+      --green: #8caa91;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: #171a20;
+      border-bottom: 1px solid var(--border);
+      padding: 15px 5%;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      letter-spacing: 2px;
+      color: #e4e7eb;
+    }
+
+    .logo span { color: #8298ad; }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav a:hover { color: white; }
+
+    .hero {
+      background: linear-gradient(120deg, #202832, #15191f 75%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: normal;
+      letter-spacing: 3px;
+      margin: 10px 0;
+    }
+
+    .hero p {
+      color: #a8b0bb;
+      max-width: 570px;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 35px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 25px;
+    }
+
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: normal;
+      margin: 0 0 17px;
+    }
+
+    .pinned {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid #8298ad;
+      border-radius: 5px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .pinned-label {
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .pinned h2 {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: normal;
+      margin: 8px 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pinned p { color: #b5bdc8; }
+
+    .search {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 17px;
+    }
+
+    .search:focus { border-color: #8298ad; }
+
+    .discussion {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 18px;
+      margin-bottom: 12px;
+      transition: border-color .2s;
+    }
+
+    .discussion:hover { border-color: #566272; }
+
+    .discussion h3 {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: normal;
+      margin: 0 0 5px;
+    }
+
+    .discussion p {
+      color: #aeb6c1;
+      margin: 12px 0;
+    }
+
+    .discussion-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid #2b3039;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .comments-button {
+      background: none;
+      border: 0;
+      color: #91a9bf;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 5px 0;
+    }
+
+    .comments-button:hover { color: white; }
+
+    .comments {
+      display: none;
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comments.open { display: block; }
+
+    .comment {
+      padding: 10px 0;
+      border-bottom: 1px solid #292e36;
+    }
+
+    .comment:last-child { border-bottom: 0; }
+
+    .comment strong {
+      color: #a6b8ca;
+      font-size: 12px;
+    }
+
+    .comment p {
+      margin: 4px 0;
+      font-size: 13px;
+    }
+
+    .sidebar-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-box h3 {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: normal;
+      margin: 0 0 13px;
+    }
+
+    .sidebar-box p {
+      color: #aeb6c1;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .user {
+      display: flex;
+      justify-content: space-between;
+      color: #b9c2cd;
+      font-size: 12px;
+    }
+
+    .online {
+      color: var(--green);
+      font-size: 11px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #29313b;
+      color: #a9b8c8;
+      border-radius: 3px;
+      padding: 3px 7px;
+      font-size: 10px;
+      margin: 3px 3px 0 0;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: #68717e;
+      font-size: 11px;
+      padding: 25px 15px;
+      margin-top: 45px;
+    }
+
+    @media (max-width: 800px) {
+      .container { grid-template-columns: 1fr; }
+      .sidebar { order: 2; }
+      .topbar-inner { flex-direction: column; }
+      .nav { gap: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#">LINHA <span>CRUZADA</span></a>
+      <nav class="nav">
+        <a href="#">Início</a>
+        <a href="#discussoes">Discussões</a>
+        <a href="#sobre">Sobre o fórum</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Comunidade independente</div>
+      <h1>Linha Cruzada</h1>
+      <p>Um espaço para reunir relatos, documentos e investigações sobre chamadas incomuns e acontecimentos relacionados à antiga Sinalta Telecomunicações.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section>
+      <div class="pinned">
+        <div class="pinned-label">Discussão fixada · Administração</div>
+        <h2>Sobre o fórum</h2>
+        <div class="meta">Publicado por D.Vilar · há 4 anos</div>
+        <p>Este espaço surgiu depois que algumas pessoas começaram a relatar chamadas telefônicas incomuns, gravações sem identificação e registros que não pareciam corresponder às suas próprias linhas.</p>
+        <p>Com o tempo, encontramos relatos relacionados à antiga Sinalta Telecomunicações. A empresa encerrou suas atividades, seus equipamentos foram desativados e boa parte de seus registros deixou de estar disponível.</p>
+        <p>O objetivo deste fórum é reunir informações, comparar experiências e preservar documentos que talvez ajudem a entender o que aconteceu. Se você tem algum relato, compartilhe. Mesmo os pequenos detalhes podem ser importantes.</p>
+        <div class="meta">Última atualização: há 3 anos</div>
+      </div>
+
+      <h2 class="section-title" id="discussoes">Discussões recentes</h2>
+
+      <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Pesquisar discussões..."
+        oninput="filterDiscussions()"
+      >
+
+      <div id="discussion-list">
+
+        <article class="discussion" data-search="ligação número não existe chamada madrugada voz letras">
+          <h3>Alguém recebeu uma ligação de um número que não existe?</h3>
+          <div class="meta">noite_sem_sinal · há 2 dias · 18 respostas</div>
+          <p>Recebi uma ligação de madrugada. Não apareceu número nenhum, só a indicação de chamada desconhecida. Quando atendi, ouvi uma voz eletrônica falando algumas letras...</p>
+          <div class="discussion-footer">
+            <span class="tag">Relatos</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>D.Vilar</strong><p>Você conseguiu registrar o horário exato? E lembra se a voz repetiu alguma letra?</p></div>
+            <div class="comment"><strong>Marta_76</strong><p>Isso aconteceu comigo há muito tempo. Na época, achei que fosse problema da operadora.</p></div>
+            <div class="comment"><strong>cabo_fantasma</strong><p>Não era problema da operadora. Já vi três relatos praticamente iguais.</p></div>
+            <div class="comment"><strong>noite_sem_sinal</strong><p>Não tenho certeza de todas as letras. Só sei que não parecia uma mensagem comum.</p></div>
+            <div class="comment"><strong>rei_das_antenas</strong><p>Vocês ainda acham que isso é uma ligação telefônica? O telefone é só o receptor. O sinal vem de outro lugar.</p></div>
+          </div>
+        </article>
+
+        <article class="discussion" data-search="funcionários Sinalta manutenção registros empresa">
+          <h3>Estou procurando antigos funcionários da Sinalta.</h3>
+          <div class="meta">ArquivoMorto · há 5 dias · 26 respostas</div>
+          <p>Estou tentando localizar pessoas que trabalharam na Sinalta, principalmente nas equipes de manutenção e nos setores responsáveis pelos registros de chamadas.</p>
+          <div class="discussion-footer">
+            <span class="tag">Sinalta</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>linha_ocupada</strong><p>Meu tio trabalhou na empresa por quase vinte anos. Ele não gosta muito de falar sobre o assunto.</p></div>
+            <div class="comment"><strong>D.Vilar</strong><p>Você encontrou documentos de qual período?</p></div>
+            <div class="comment"><strong>cafe_amargo</strong><p>Meu pai trabalhou lá e diz que metade dos arquivos desapareceu quando começaram a fechar as centrais.</p></div>
+            <div class="comment"><strong>Xx_Conspirador_xX</strong><p>Existia uma sala sem janelas onde ninguém podia entrar. Nem os diretores. Meu contato sabe.</p></div>
+            <div class="comment"><strong>terminal_03</strong><p>Você acabou de descrever uma sala de servidores.</p></div>
+            <div class="comment"><strong>Xx_Conspirador_xX</strong><p>É assim que eles querem que você pense.</p></div>
+          </div>
+        </article>
+
+        <article class="discussion" data-search="lista números documento antigo cidades central">
+          <h3>Encontrei uma lista de números em um documento antigo.</h3>
+          <div class="meta">papelcarbono · há 1 semana · 11 respostas</div>
+          <p>Estava organizando umas caixas antigas da família e encontrei uma folha com números de telefone, nomes de cidades e algumas anotações manuscritas. No cabeçalho aparece o nome Sinalta.</p>
+          <div class="discussion-footer">
+            <span class="tag">Documentos</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>terminal_03</strong><p>Dependendo do setor, sim. Algumas centrais antigas tinham registros físicos.</p></div>
+            <div class="comment"><strong>FioDesencapado</strong><p>Se tiver identificação da central, procure pelo código dela. Talvez consiga descobrir a região.</p></div>
+            <div class="comment"><strong>professor_do_fim</strong><p>Esses números são um mapa. Um mapa que não pertence a este país.</p></div>
+            <div class="comment"><strong>cafe_amargo</strong><p>Ou é uma lista telefônica. Já pensaram nessa possibilidade?</p></div>
+          </div>
+        </article>
+
+        <article class="discussion" data-search="gravação sequência letras voz eletrônica código">
+          <h3>Mais alguém recebeu uma gravação com uma sequência de letras?</h3>
+          <div class="meta">quase_mudo · há 2 semanas · 34 respostas</div>
+          <p>Não vou colocar a sequência inteira aqui porque ainda estou tentando entender. A ligação tinha uma voz muito baixa, quase sem entonação. Ela pronunciou as letras pausadamente.</p>
+          <div class="discussion-footer">
+            <span class="tag">Relatos</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>D.Vilar</strong><p>A sequência tinha alguma repetição?</p></div>
+            <div class="comment"><strong>Marta_76</strong><p>A minha também tinha repetição. Achei que fosse uma gravação defeituosa.</p></div>
+            <div class="comment"><strong>AcordaBrasil</strong><p>É uma mensagem subliminar. As letras são escolhidas para provocar uma resposta cerebral específica.</p></div>
+            <div class="comment"><strong>FioDesencapado</strong><p>Se fosse subliminar, não precisaria falar tão devagar.</p></div>
+            <div class="comment"><strong>AcordaBrasil</strong><p>Justamente. A lentidão é para sincronizar com a atividade cerebral.</p></div>
+          </div>
+        </article>
+
+        <article class="discussion" data-search="chamada antes comprar chip registro data histórico">
+          <h3>Minha ligação aconteceu antes de eu comprar o chip.</h3>
+          <div class="meta">registro_invalido · há 3 semanas · 9 respostas</div>
+          <p>Consultei o histórico de chamadas de um aparelho antigo e encontrei um registro que não faz sentido. A chamada aparece em uma data anterior à compra do chip.</p>
+          <div class="discussion-footer">
+            <span class="tag">Registros</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>ForaDeArea</strong><p>Você tem certeza de que não confundiu a data?</p></div>
+            <div class="comment"><strong>registro_invalido</strong><p>Tenho a nota fiscal do aparelho e o comprovante de compra do chip.</p></div>
+            <div class="comment"><strong>olho_de_vidro</strong><p>Isso prova que a chamada não depende do chip. Ela depende de quem vai receber.</p></div>
+            <div class="comment"><strong>professor_do_fim</strong><p>Talvez a ligação tenha sido enviada antes de você nascer.</p></div>
+          </div>
+        </article>
+
+        <article class="discussion" data-search="outras empresas operadoras torres sinal">
+          <h3>A Sinalta não foi a única empresa a fazer isso.</h3>
+          <div class="meta">olho_de_vidro · há 1 mês · 42 respostas</div>
+          <p>Tenho uma teoria: a Sinalta foi apenas uma das empresas envolvidas. As chamadas podem ter sido transmitidas por estruturas antigas de telecomunicações.</p>
+          <div class="discussion-footer">
+            <span class="tag">Teorias</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>rei_das_antenas</strong><p>TODAS AS OPERADORAS ESTÃO ENVOLVIDAS. TODAS. Inclusive as que ainda não foram criadas.</p></div>
+            <div class="comment"><strong>Marta_76</strong><p>Ou talvez seja só gente tentando encontrar sentido em coincidências.</p></div>
+            <div class="comment"><strong>professor_do_fim</strong><p>Existe uma conexão entre as torres, as linhas ferroviárias desativadas e os apagões de 1997. Pesquisem.</p></div>
+          </div>
+        </article>
+
+        <article class="discussion" data-search="arquivos central documentos retirados funcionários">
+          <h3>Alguém sabe o que aconteceu com os arquivos da central?</h3>
+          <div class="meta">antigo_funcionario · há 2 meses · 15 respostas</div>
+          <p>Trabalhei em uma central da Sinalta por alguns anos. Quando começaram a desmontar os equipamentos, houve uma movimentação estranha de documentos.</p>
+          <div class="discussion-footer">
+            <span class="tag">Sinalta</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>ArquivoMorto</strong><p>Você lembra de qual central?</p></div>
+            <div class="comment"><strong>antigo_funcionario</strong><p>Prefiro não dizer por enquanto.</p></div>
+            <div class="comment"><strong>terminal_03</strong><p>Os arquivos eram enviados para um depósito regional?</p></div>
+            <div class="comment"><strong>antigo_funcionario</strong><p>Alguns. Outros tinham uma destinação diferente.</p></div>
+          </div>
+        </article>
+
+        <article class="discussion" data-search="anos fórum pessoas relatos desapareceram">
+          <h3>Faz anos que ninguém fala sobre isso.</h3>
+          <div class="meta">Marta_76 · há 4 meses · 21 respostas</div>
+          <p>Entrei neste fórum quando as primeiras pessoas começaram a publicar os relatos. Na época, havia muito mais gente tentando entender o que estava acontecendo. Alguns apagaram as contas, outros simplesmente pararam de responder.</p>
+          <div class="discussion-footer">
+            <span class="tag">Memórias</span>
+            <button class="comments-button" onclick="toggleComments(this)">Ver comentários ↓</button>
+          </div>
+          <div class="comments">
+            <div class="comment"><strong>noite_sem_sinal</strong><p>Você ainda acredita que existe alguma coisa por trás disso?</p></div>
+            <div class="comment"><strong>Marta_76</strong><p>Acredito que algumas pessoas ouviram o que dizem ter ouvido. Sobre o resto, já não sei.</p></div>
+            <div class="comment"><strong>cabo_fantasma</strong><p>Você lembra do usuário que publicou os registros da central?</p></div>
+            <div class="comment"><strong>Marta_76</strong><p>Lembro. Ele apagou tudo depois de uma discussão.</p></div>
+          </div>
+        </article>
+
+      </div>
+      <p id="no-results" style="display:none;color:#89919d;">Nenhuma discussão encontrada.</p>
+    </section>
+
+    <aside class="sidebar">
+
+      <div class="sidebar-box" id="sobre">
+        <h3>Sobre a comunidade</h3>
+        <p>Fórum independente criado por pessoas interessadas em relatos de chamadas incomuns e na história da antiga Sinalta Telecomunicações.</p>
+        <p>Não somos afiliados à empresa.</p>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Usuários frequentes</h3>
+        <div class="user-list">
+          <div class="user"><span>D.Vilar</span><span class="online">● ativo</span></div>
+          <div class="user"><span>Marta_76</span><span>membro antigo</span></div>
+          <div class="user"><span>terminal_03</span><span>membro</span></div>
+          <div class="user"><span>rei_das_antenas</span><span>membro</span></div>
+          <div class="user"><span>olho_de_vidro</span><span>membro</span></div>
+          <div class="user"><span>professor_do_fim</span><span>membro</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Assuntos recorrentes</h3>
+        <span class="tag">Sinalta</span>
+        <span class="tag">Chamadas</span>
+        <span class="tag">Registros</span>
+        <span class="tag">Documentos</span>
+        <span class="tag">Teorias</span>
+        <span class="tag">Centrais</span>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Um aviso</h3>
+        <p>Alguns relatos publicados aqui não puderam ser verificados. Leia, compare e tire suas próprias conclusões.</p>
+        <p style="color:#8298ad;">Última atualização do fórum: há 3 anos.</p>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer class="footer">
+    LINHA CRUZADA · Fórum independente de relatos e investigações<br>
+    Algumas conversas são antigas. Algumas perguntas continuam sem resposta.
+  </footer>
+
+  <script>
+    function toggleComments(button) {
+      const comments = button.closest(".discussion").querySelector(".comments");
+      comments.classList.toggle("open");
+      button.textContent = comments.classList.contains("open")
+        ? "Ocultar comentários ↑"
+        : "Ver comentários ↓";
+    }
+
+    function filterDiscussions() {
+      const query = document.getElementById("search").value.toLowerCase();
+      const discussions = document.querySelectorAll(".discussion");
+      let visible = 0;
+
+      discussions.forEach(discussion => {
+        const text = discussion.innerText.toLowerCase() + " " + discussion.dataset.search;
+        const matches = text.includes(query);
+        discussion.style.display = matches ? "block" : "none";
+        if (matches) visible++;
+      });
+
+      document.getElementById("no-results").style.display =
+        visible === 0 ? "block" : "none";
+    }
+  </script>
+
+</body>
+</html>
