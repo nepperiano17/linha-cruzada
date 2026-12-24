@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquivos | Linha Cruzada</title>
+
+<style>
+:root {
+    --bg: #0b0e12;
+    --panel: #121820;
+    --panel2: #18212b;
+    --border: #293541;
+    --text: #dce3e9;
+    --muted: #8996a3;
+    --accent: #9bb5c9;
+    --green: #91b6a0;
+    --yellow: #c4ad7e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: #0e1319;
+}
+
+.header-content {
+    max-width: 1180px;
+    margin: auto;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #e4eaf0;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .2s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+}
+
+main {
+    max-width: 1180px;
+    margin: 55px auto 90px;
+    padding: 0 24px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 500;
+    margin: 0 0 12px;
+    letter-spacing: -1px;
+}
+
+.intro {
+    max-width: 700px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.archive-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.info-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+}
+
+.info-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.info-value {
+    font-size: 21px;
+    color: #e3eaf0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #718da5;
+}
+
+.document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.document {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    transition: border .2s;
+}
+
+.document:hover {
+    border-color: #455666;
+}
+
+.document-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px;
+}
+
+.file-icon {
+    width: 46px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1b2732;
+    border: 1px solid #344555;
+    border-radius: 4px;
+    color: #a9bfd0;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.document-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.document-code {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.document-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.document-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.document-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+    min-width: 125px;
+}
+
+.document-date {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.status {
+    font-size: 10px;
+    padding: 5px 8px;
+    border-radius: 3px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    border: 1px solid;
+}
+
+.status.available {
+    color: var(--green);
+    border-color: #496b58;
+    background: #18251e;
+}
+
+.status.partial {
+    color: var(--yellow);
+    border-color: #665d48;
+    background: #282319;
+}
+
+.document-details {
+    border-top: 1px solid var(--border);
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.document-details summary {
+    list-style: none;
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.document-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.document-details summary::after {
+    content: " +";
+}
+
+.document-details[open] summary::after {
+    content: " −";
+}
+
+.document-content {
+    padding: 25px 28px 30px;
+    border-top: 1px solid var(--border);
+    background: #0e141b;
+}
+
+.paper {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #e5e4df;
+    color: #222a30;
+    padding: 42px 48px;
+    border-radius: 2px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.18);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+    font-size: 13px;
+}
+
+.paper-header {
+    border-bottom: 2px solid #42484c;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+}
+
+.paper-company {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.paper-department {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.paper h3 {
+    font-size: 14px;
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+.paper p {
+    margin: 9px 0;
+}
+
+.paper ul,
+.paper ol {
+    padding-left: 22px;
+}
+
+.paper li {
+    margin-bottom: 5px;
+}
+
+.paper-meta {
+    font-size: 11px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.paper-signature {
+    margin-top: 35px;
+    border-top: 1px solid #a9aaab;
+    padding-top: 13px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.paper-note {
+    font-size: 10px;
+    color: #62676b;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.paper-warning {
+    border: 1px dashed #777;
+    padding: 14px;
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+.paper-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 11px;
+}
+
+.paper-table th,
+.paper-table td {
+    border: 1px solid #9da1a3;
+    padding: 8px;
+    text-align: left;
+}
+
+.paper-table th {
+    background: #d4d5d2;
+}
+
+.access-warning {
+    color: #d1b782;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.archive-note {
+    margin-top: 30px;
+    padding: 17px 20px;
+    border: 1px solid var(--border);
+    background: #10161d;
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.archive-note strong {
+    color: #c6d0d9;
+}
+
+footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 25px 24px;
+    border-top: 1px solid var(--border);
+    color: #65717c;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main {
+        margin-top: 40px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .archive-info {
+        grid-template-columns: 1fr;
+    }
+
+    .document-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .document-meta {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: 63px;
+    }
+
+    .paper {
+        padding: 25px 20px;
+    }
+
+    .document-content {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <a class="logo" href="index.html">LINHA CRUZADA</a>
+
+        <nav>
+            <a href="index.html">Fórum</a>
+            <a href="decifra.html">Decifra</a>
+            <a href="coordenadas.html">Coordenadas</a>
+            <a href="arquivos.html" class="active">Arquivos</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <div class="eyebrow">Acervo independente · Linha Cruzada</div>
+
+    <h1>Arquivo digital</h1>
+
+    <p class="intro">
+        Repositório de documentos, registros e materiais relacionados
+        à antiga Sinalta Telecomunicações S.A. Os arquivos foram
+        reunidos por colaboradores do fórum e podem apresentar
+        informações incompletas, divergências ou falhas de origem.
+    </p>
+
+    <section class="archive-info">
+        <div class="info-card">
+            <div class="info-label">Documentos catalogados</div>
+            <div class="info-value">04</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-label">Última atualização</div>
+            <div class="info-value">13/11/2026</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-label">Origem principal</div>
+            <div class="info-value">Sinalta S.A.</div>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <h2>Documentos disponíveis</h2>
+        <span>ACERVO / DOCUMENTOS</span>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Pesquisar por nome, protocolo ou conteúdo..."
+            autocomplete="off"
+        >
+    </div>
+
+    <section class="document-list" id="documentList">
+
+        <!-- DOC 001 -->
+
+        <article class="document" data-search="DOC-001 COM-2026/1047 comunicado encerramento atividades diretoria outubro 2026 empresa fechamento suporte atendimento">
+
+            <div class="document-header">
+
+                <div class="file-icon">PDF</div>
+
+                <div class="document-main">
+                    <div class="document-code">DOC-001 · COM-2026/1047</div>
+                    <div class="document-title">
+                        Comunicado de encerramento das atividades
+                    </div>
+                    <div class="document-description">
+                        Comunicado oficial da diretoria sobre o encerramento
+                        progressivo das operações da companhia.
+                    </div>
+                </div>
+
+                <div class="document-meta">
+                    <span class="document-date">17/10/2026</span>
+                    <span class="status available">Disponível</span>
+                </div>
+
+            </div>
+
+            <details class="document-details">
+                <summary>Visualizar documento</summary>
+
+                <div class="document-content">
+                    <div class="paper">
+
+                        <div class="paper-header">
+                            <div class="paper-company">
+                                SINALTA TELECOMUNICAÇÕES S.A.
+                            </div>
+                            <div class="paper-department">
+                                DIRETORIA EXECUTIVA — COMUNICADO OFICIAL
+                            </div>
+                        </div>
+
+                        <div class="paper-meta">
+                            <strong>Documento:</strong> COM-2026/1047<br>
+                            <strong>Data:</strong> 17 de outubro de 2026<br>
+                            <strong>Assunto:</strong> Encerramento das atividades operacionais
+                        </div>
+
+                        <p>
+                            A Sinalta Telecomunicações S.A. comunica oficialmente
+                            o encerramento progressivo de suas atividades
+                            operacionais, em decorrência da inviabilidade
+                            econômica de manutenção de sua estrutura e da
+                            impossibilidade de adequação integral aos atuais
+                            padrões tecnológicos do setor de telecomunicações.
+                        </p>
+
+                        <p>
+                            Fundada com o propósito de ampliar o acesso aos
+                            serviços de comunicação em municípios de pequeno
+                            e médio porte, a companhia desempenhou, ao longo
+                            de sua trajetória, papel relevante na integração
+                            de comunidades e na manutenção de redes de telefonia
+                            em regiões afastadas dos principais centros urbanos.
+                        </p>
+
+                        <p>
+                            Entretanto, as transformações ocorridas no setor,
+                            associadas ao crescimento das tecnologias digitais
+                            e à expansão das redes móveis, comprometeram a
+                            sustentabilidade do modelo operacional da empresa.
+                        </p>
+
+                        <h3>MEDIDAS DE ENCERRAMENTO</h3>
+
+                        <ol>
+                            <li>Encerramento definitivo do atendimento ao consumidor.</li>
+                            <li>Desativação progressiva das centrais telefônicas ainda em operação.</li>
+                            <li>Suspensão de novos contratos e solicitações de instalação.</li>
+                            <li>Transferência dos registros administrativos para o arquivo central.</li>
+                            <li>Finalização dos serviços de suporte técnico e manutenção.</li>
+                        </ol>
+
+                        <p>
+                            Os clientes que ainda utilizam serviços vinculados
+                            à companhia deverão providenciar a migração de
+                            suas linhas para outras operadoras.
+                        </p>
+
+                        <p>
+                            A empresa informa que os canais oficiais de
+                            atendimento permanecerão disponíveis exclusivamente
+                            durante o período de transição, não sendo possível
+                            garantir o funcionamento dos serviços após a
+                            conclusão do processo de encerramento.
+                        </p>
+
+                        <p>
+                            A Sinalta agradece aos funcionários, parceiros
+                            comerciais e clientes que fizeram parte de sua história.
+                        </p>
+
+                        <div class="paper-signature">
+                            DIRETORIA EXECUTIVA<br>
+                            SINALTA TELECOMUNICAÇÕES S.A.
+                        </div>
+
+                        <div class="paper-note">
+                            Documento emitido eletronicamente. Cópias impressas
+                            não possuem validade para fins administrativos.
+                        </div>
+
+                    </div>
+                </div>
+            </details>
+
+        </article>
+
+
+        <!-- DOC 002 -->
+
+        <article class="document" data-search="DOC-002 REL-MAN/2026-0831 relatório manutenção infraestrutura engenharia central regional Santa Augusta telemetria circuitos equipamentos">
+
+            <div class="document-header">
+
+                <div class="file-icon">PDF</div>
+
+                <div class="document-main">
+                    <div class="document-code">DOC-002 · REL-MAN/2026-0831</div>
+                    <div class="document-title">
+                        Relatório de manutenção de infraestrutura
+                    </div>
+                    <div class="document-description">
+                        Inspeção técnica da antiga Central Regional de
+                        Santa Augusta e divergências no monitoramento.
+                    </div>
+                </div>
+
+                <div class="document-meta">
+                    <span class="document-date">03/09/2026</span>
+                    <span class="status available">Disponível</span>
+                </div>
+
+            </div>
+
+            <details class="document-details">
+                <summary>Visualizar documento</summary>
+
+                <div class="document-content">
+                    <div class="paper">
+
+                        <div class="paper-header">
+                            <div class="paper-company">
+                                SINALTA TELECOMUNICAÇÕES S.A.
+                            </div>
+                            <div class="paper-department">
+                                DEPARTAMENTO DE ENGENHARIA E INFRAESTRUTURA
+                            </div>
+                        </div>
+
+                        <div class="paper-meta">
+                            <strong>Documento:</strong> REL-MAN/2026-0831<br>
+                            <strong>Data de emissão:</strong> 03 de setembro de 2026<br>
+                            <strong>Unidade:</strong> Central Regional — Santa Augusta<br>
+                            <strong>Responsável:</strong> Supervisão de Manutenção<br>
+                            <strong>Classificação:</strong> Uso interno
+                        </div>
+
+                        <h3>1. OBJETIVO</h3>
+
+                        <p>
+                            Registrar as condições técnicas da infraestrutura
+                            de telecomunicações vinculada à antiga Central
+                            Regional de Santa Augusta, incluindo equipamentos,
+                            sistemas de distribuição e circuitos de comunicação
+                            ainda associados à unidade.
+                        </p>
+
+                        <h3>2. CONDIÇÕES IDENTIFICADAS</h3>
+
+                        <p>Durante a inspeção técnica, foram identificadas
+                        as seguintes condições:</p>
+
+                        <ul>
+                            <li>Equipamentos de comutação analógica em estado avançado de obsolescência.</li>
+                            <li>Sistemas de alimentação elétrica com necessidade de substituição.</li>
+                            <li>Circuitos externos desativados parcialmente, aguardando remoção.</li>
+                            <li>Ausência de atualização recente em determinados registros de manutenção.</li>
+                            <li>Divergência entre o inventário físico e o cadastro digital de equipamentos.</li>
+                        </ul>
+
+                        <h3>3. REGISTROS COMPLEMENTARES</h3>
+
+                        <p>
+                            Foi identificada uma inconsistência no sistema
+                            de monitoramento da unidade.
+                        </p>
+
+                        <p>
+                            Embora determinados circuitos constem como
+                            desativados no cadastro operacional, o sistema
+                            registrou alterações de estado em equipamentos
+                            associados a esses mesmos circuitos.
+                        </p>
+
+                        <p>
+                            A equipe responsável realizou uma conferência
+                            preliminar, sem identificar atividade correspondente
+                            nos registros convencionais de manutenção.
+                        </p>
+
+                        <p>
+                            A ocorrência foi classificada como divergência
+                            de telemetria, permanecendo pendente de avaliação
+                            complementar.
+                        </p>
+
+                        <h3>4. PROVIDÊNCIAS</h3>
+
+                        <ol>
+                            <li>Conferência física dos equipamentos relacionados.</li>
+                            <li>Revisão dos registros de desativação.</li>
+                            <li>Verificação dos históricos de telemetria.</li>
+                            <li>Atualização do inventário técnico.</li>
+                            <li>Encaminhamento das divergências à supervisão regional.</li>
+                        </ol>
+
+                        <div class="paper-warning">
+                            <strong>OBSERVAÇÃO:</strong> Não foi possível
+                            concluir a verificação de todos os circuitos
+                            listados devido à indisponibilidade de parte
+                            do histórico técnico da unidade.
+                        </div>
+
+                        <div class="paper-signature">
+                            DEPARTAMENTO DE ENGENHARIA E INFRAESTRUTURA<br>
+                            SINALTA TELECOMUNICAÇÕES S.A.
+                        </div>
+
+                        <div class="paper-note">
+                            Anexo técnico não localizado no sistema de arquivamento.
+                        </div>
+
+                    </div>
+                </div>
+            </details>
+
+        </article>
+
+
+        <!-- DOC 003 -->
+
+        <article class="document" data-search="DOC-003 RH-ENC/2026-0291 relação funcionários desligamentos recursos humanos matrículas transferências pendências">
+
+            <div class="document-header">
+
+                <div class="file-icon">PDF</div>
+
+                <div class="document-main">
+                    <div class="document-code">DOC-003 · RH-ENC/2026-0291</div>
+                    <div class="document-title">
+                        Relação de funcionários e desligamentos
+                    </div>
+                    <div class="document-description">
+                        Consolidação dos vínculos funcionais durante
+                        o processo de encerramento da empresa.
+                    </div>
+                </div>
+
+                <div class="document-meta">
+                    <span class="document-date">28/10/2026</span>
+                    <span class="status available">Disponível</span>
+                </div>
+
+            </div>
+
+            <details class="document-details">
+                <summary>Visualizar documento</summary>
+
+                <div class="document-content">
+                    <div class="paper">
+
+                        <div class="paper-header">
+                            <div class="paper-company">
+                                SINALTA TELECOMUNICAÇÕES S.A.
+                            </div>
+                            <div class="paper-department">
+                                DEPARTAMENTO DE RECURSOS HUMANOS
+                            </div>
+                        </div>
+
+                        <div class="paper-meta">
+                            <strong>Documento:</strong> RH-ENC/2026-0291<br>
+                            <strong>Data de emissão:</strong> 28 de outubro de 2026<br>
+                            <strong>Assunto:</strong> Consolidação de vínculos funcionais — Processo de encerramento
+                        </div>
+
+                        <h3>1. FINALIDADE</h3>
+
+                        <p>
+                            O presente documento tem como finalidade
+                            consolidar os registros funcionais dos
+                            colaboradores vinculados às unidades operacionais
+                            da Sinalta Telecomunicações S.A., em decorrência
+                            do processo de encerramento das atividades da companhia.
+                        </p>
+
+                        <h3>2. SITUAÇÃO DOS VÍNCULOS</h3>
+
+                        <p>
+                            Após análise dos registros disponíveis, foram
+                            identificadas as seguintes situações administrativas:
+                        </p>
+
+                        <table class="paper-table">
+                            <thead>
+                                <tr>
+                                    <th>Matrícula</th>
+                                    <th>Setor</th>
+                                    <th>Situação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>0148</td>
+                                    <td>Engenharia</td>
+                                    <td>Desligamento concluído</td>
+                                </tr>
+                                <tr>
+                                    <td>0217</td>
+                                    <td>Atendimento</td>
+                                    <td>Desligamento concluído</td>
+                                </tr>
+                                <tr>
+                                    <td>0329</td>
+                                    <td>Infraestrutura</td>
+                                    <td>Transferência pendente</td>
+                                </tr>
+                                <tr>
+                                    <td>0412</td>
+                                    <td>Administração</td>
+                                    <td>Desligamento concluído</td>
+                                </tr>
+                                <tr>
+                                    <td>0456</td>
+                                    <td>Manutenção</td>
+                                    <td>Registro em análise</td>
+                                </tr>
+                                <tr>
+                                    <td>0503</td>
+                                    <td>Operações</td>
+                                    <td>Desligamento concluído</td>
+                                </tr>
+                                <tr>
+                                    <td>0611</td>
+                                    <td>Arquivo Técnico</td>
+                                    <td>Transferência pendente</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>3. PENDÊNCIAS ADMINISTRATIVAS</h3>
+
+                        <p>
+                            Durante a consolidação dos dados, foram
+                            identificados registros funcionais que não
+                            puderam ser finalizados automaticamente.
+                        </p>
+
+                        <ul>
+                            <li>Divergências entre a data de desligamento e a última movimentação registrada.</li>
+                            <li>Ausência de confirmação de devolução de equipamentos corporativos.</li>
+                            <li>Vínculos associados a unidades já desativadas.</li>
+                            <li>Registros de acesso sem correspondência com a escala funcional vigente.</li>
+                        </ul>
+
+                        <p>
+                            As ocorrências foram encaminhadas para revisão individual.
+                        </p>
+
+                        <h3>4. OBSERVAÇÃO DA SUPERVISÃO</h3>
+
+                        <p>
+                            Solicita-se que os responsáveis pelas unidades
+                            regionais confirmem a situação dos colaboradores
+                            vinculados aos registros pendentes, especialmente
+                            aqueles associados às atividades de manutenção
+                            e preservação do patrimônio técnico.
+                        </p>
+
+                        <p>
+                            A conclusão do processo de encerramento
+                            administrativo depende da regularização integral
+                            dessas informações.
+                        </p>
+
+                        <div class="paper-signature">
+                            RECURSOS HUMANOS<br>
+                            SINALTA TELECOMUNICAÇÕES S.A.
+                        </div>
+
+                        <div class="paper-note">
+                            Este documento contém dados administrativos internos.
+                            A circulação externa não está autorizada.
+                        </div>
+
+                        <div class="paper-warning">
+                            <strong>NOTA DE ARQUIVAMENTO:</strong> A versão
+                            digital consultada apresenta divergência de
+                            indexação em um dos registros funcionais.
+                            Não foi localizada documentação complementar.
+                        </div>
+
+                    </div>
+                </div>
+            </details>
+
+        </article>
+
+
+        <!-- DOC 004 -->
+
+        <article class="document" data-search="DOC-004 OC-INT/2026-1017 registro interno ocorrência central regional 17 outubro sistemas comunicação monitoramento dados preservados acesso restrito">
+
+            <div class="document-header">
+
+                <div class="file-icon">PDF</div>
+
+                <div class="document-main">
+                    <div class="document-code">DOC-004 · OC-INT/2026-1017</div>
+                    <div class="document-title">
+                        Registro interno de ocorrência
+                    </div>
+                    <div class="document-description">
+                        Registro administrativo relacionado a uma ocorrência
+                        extraordinária em uma unidade da companhia.
+                    </div>
+                </div>
+
+                <div class="document-meta">
+                    <span class="document-date">17/10/2026</span>
+                    <span class="status partial">Acesso parcial</span>
+                </div>
+
+            </div>
+
+            <details class="document-details">
+                <summary>Visualizar documento</summary>
+
+                <div class="document-content">
+                    <div class="paper">
+
+                        <div class="paper-header">
+                            <div class="paper-company">
+                                SINALTA TELECOMUNICAÇÕES S.A.
+                            </div>
+                            <div class="paper-department">
+                                DIRETORIA ADMINISTRATIVA — REGISTRO DE OCORRÊNCIA
+                            </div>
+                        </div>
+
+                        <div class="paper-meta">
+                            <strong>Documento:</strong> OC-INT/2026-1017<br>
+                            <strong>Data:</strong> 17 de outubro de 2026<br>
+                            <strong>Unidade:</strong> Central Regional<br>
+                            <strong>Classificação:</strong> Confidencial — Circulação restrita
+                        </div>
+
+                        <h3>1. IDENTIFICAÇÃO</h3>
+
+                        <p>
+                            Este documento registra a ocorrência de natureza
+                            extraordinária identificada nas dependências de
+                            uma das unidades administrativas da Sinalta
+                            Telecomunicações S.A.
+                        </p>
+
+                        <p>
+                            Em razão da gravidade dos acontecimentos,
+                            as atividades da unidade foram imediatamente
+                            suspensas, permanecendo o acesso restrito até
+                            a conclusão dos procedimentos conduzidos pelas
+                            autoridades competentes.
+                        </p>
+
+                        <h3>2. INFORMAÇÕES PRELIMINARES</h3>
+
+                        <p>
+                            Os registros administrativos disponíveis indicam
+                            que o funcionamento da unidade foi interrompido
+                            de maneira não programada.
+                        </p>
+
+                        <p>
+                            Foram identificadas inconsistências nos sistemas
+                            internos de comunicação, monitoramento e controle
+                            de acesso.
+                        </p>
+
+                        <p>
+                            Também foi constatada a ausência de parte dos
+                            registros digitais referentes ao período da ocorrência.
+                        </p>
+
+                        <p>
+                            Até a emissão deste documento, não havia sido
+                            possível estabelecer uma correspondência integral
+                            entre os registros técnicos preservados e as
+                            informações disponíveis nos sistemas administrativos.
+                        </p>
+
+                        <h3>3. SISTEMAS AFETADOS</h3>
+
+                        <ul>
+                            <li>Central de comunicação interna.</li>
+                            <li>Sistema de registro de chamadas.</li>
+                            <li>Controle de acesso às instalações.</li>
+                            <li>Arquivo digital de operações.</li>
+                            <li>Monitoramento de equipamentos.</li>
+                        </ul>
+
+                        <h3>4. PROVIDÊNCIAS ADMINISTRATIVAS</h3>
+
+                        <ol>
+                            <li>Preservação dos equipamentos e registros físicos remanescentes.</li>
+                            <li>Suspensão de qualquer intervenção técnica na unidade sem autorização formal.</li>
+                            <li>Restrição de acesso aos arquivos digitais associados à ocorrência.</li>
+                            <li>Encaminhamento dos registros disponíveis às autoridades responsáveis.</li>
+                            <li>Suspensão temporária das rotinas administrativas relacionadas à unidade.</li>
+                        </ol>
+
+                        <h3>5. OBSERVAÇÃO FINAL</h3>
+
+                        <p>
+                            Durante a tentativa de recuperação dos registros,
+                            foi localizado um conjunto de dados cuja origem
+                            não pôde ser associada a nenhum procedimento
+                            operacional reconhecido pela companhia.
+                        </p>
+
+                        <p>
+                            O conteúdo foi preservado separadamente,
+                            sem alteração ou exclusão.
+                        </p>
+
+                        <p>
+                            A equipe técnica responsável deverá aguardar
+                            autorização antes de realizar qualquer tentativa
+                            adicional de recuperação.
+                        </p>
+
+                        <div class="paper-signature">
+                            DIRETORIA ADMINISTRATIVA<br>
+                            SINALTA TELECOMUNICAÇÕES S.A.
+                        </div>
+
+                        <div class="paper-warning">
+                            <strong>[PARTE DO DOCUMENTO INDISPONÍVEL]</strong><br><br>
+
+                            Motivo: Falha de integridade no arquivo digital original.<br>
+                            Status de recuperação: Não concluído.<br>
+                            Última atualização do registro: Não identificada.
+                        </div>
+
+                        <div class="paper-note">
+                            Documento de circulação restrita.
+                            Reprodução não autorizada.
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="access-warning">
+                    Parte do conteúdo original não está disponível nesta cópia.
+                </div>
+
+            </details>
+
+        </article>
+
+    </section>
+
+    <div class="no-results" id="noResults">
+        Nenhum documento encontrado para a pesquisa informada.
+    </div>
+
+    <div class="archive-note">
+        <strong>NOTA DO ARQUIVO:</strong><br>
+        Os documentos apresentados nesta seção foram reunidos por
+        colaboradores independentes. A autenticidade, integridade
+        e origem de cada arquivo não foram verificadas pela administração
+        do fórum.
+    </div>
+
+</main>
+
+<footer>
+    LINHA CRUZADA — FÓRUM INDEPENDENTE DE RELATOS E INVESTIGAÇÕES
+    <br><br>
+    Arquivo digital independente · 2026
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const documents = document.querySelectorAll(".document");
+const noResults = document.getElementById("noResults");
+
+search.addEventListener("input", function() {
+    const term = search.value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    let visibleCount = 0;
+
+    documents.forEach(function(document) {
+        const content = (
+            document.innerText + " " +
+            document.dataset.search
+        )
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+        const matches = content.includes(term);
+
+        document.style.display = matches ? "block" : "none";
+
+        if (matches) {
+            visibleCount++;
+        }
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+});
+</script>
+
+</body>
+</html>
