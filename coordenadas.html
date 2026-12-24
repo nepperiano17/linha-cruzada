@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordenadas | Linha Cruzada</title>
+
+<style>
+:root {
+    --bg: #0b0e12;
+    --panel: #121820;
+    --panel2: #18212b;
+    --border: #293541;
+    --text: #dce3e9;
+    --muted: #8996a3;
+    --accent: #9bb5c9;
+    --green: #91b6a0;
+    --red: #bd8585;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: #0e1319;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #e4eaf0;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .2s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+}
+
+main {
+    max-width: 760px;
+    margin: 75px auto;
+    padding: 0 22px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 500;
+    margin: 0 0 12px;
+    letter-spacing: -1px;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.panel-title {
+    font-size: 13px;
+    color: #cbd5de;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #0b1016;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border .2s;
+}
+
+input:focus {
+    border-color: #718da5;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: #263746;
+    color: #e5edf4;
+    border: 1px solid #3b5265;
+    border-radius: 5px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+button:hover {
+    background: #344b5e;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--panel2);
+    line-height: 1.7;
+}
+
+.result.success {
+    border-color: #496b58;
+}
+
+.result.error {
+    border-color: #704747;
+    color: #d5a0a0;
+}
+
+.result.easter {
+    border-color: #665d48;
+}
+
+.result h2 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.result p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.coordinate {
+    color: #dce8f1;
+    font-family: monospace;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.external-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.external-link:hover {
+    text-decoration: underline;
+}
+
+footer {
+    max-width: 1100px;
+    margin: 80px auto 0;
+    padding: 25px 24px;
+    border-top: 1px solid var(--border);
+    color: #65717c;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main {
+        margin-top: 45px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <a class="logo" href="index.html">LINHA CRUZADA</a>
+
+        <nav>
+            <a href="index.html">Fórum</a>
+            <a href="decifra.html">Decifra</a>
+            <a href="coordenadas.html" class="active">Coordenadas</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="eyebrow">Arquivo geográfico · Sinalta</div>
+
+    <h1>Consulta de coordenadas</h1>
+
+    <p class="description">
+        Insira os dados geográficos para consultar o registro
+        correspondente no banco de localização.
+    </p>
+
+    <section class="panel">
+        <div class="panel-title">Dados da consulta</div>
+
+        <form id="coordinateForm">
+            <div class="field">
+                <label for="latitude">LATITUDE</label>
+                <input
+                    type="text"
+                    id="latitude"
+                    placeholder="Ex.: 00.000000"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+            </div>
+
+            <div class="field">
+                <label for="longitude">LONGITUDE</label>
+                <input
+                    type="text"
+                    id="longitude"
+                    placeholder="Ex.: 00.000000"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+            </div>
+
+            <button type="submit">CONSULTAR REGISTRO</button>
+        </form>
+
+        <div id="result" class="result" aria-live="polite"></div>
+    </section>
+</main>
+
+<footer>
+    LINHA CRUZADA — FÓRUM INDEPENDENTE DE RELATOS E INVESTIGAÇÕES
+</footer>
+
+<script>
+const form = document.getElementById("coordinateForm");
+const latitudeInput = document.getElementById("latitude");
+const longitudeInput = document.getElementById("longitude");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const latitude = latitudeInput.value.trim();
+    const longitude = longitudeInput.value.trim();
+
+    result.style.display = "block";
+    result.className = "result";
+
+    // EASTER EGG: REFERÊNCIA A DANIEL VILAR
+    if (latitude === "666") {
+        result.classList.add("easter");
+
+        result.innerHTML = `
+            <h2>Registro alternativo identificado.</h2>
+
+            <p>
+                O endereço consultado não pertence ao banco
+                geográfico da Sinalta.
+            </p>
+
+            <p>
+                Uma referência externa foi localizada nos
+                arquivos associados.
+            </p>
+
+            <p class="coordinate">
+                REFERÊNCIA: D. VILAR — ARQUIVO PESSOAL
+            </p>
+
+            <a class="external-link" href="daniel.html">
+                Acessar endereço encontrado →
+            </a>
+        `;
+
+        return;
+    }
+
+    // VERIFICAÇÃO DAS DUAS COORDENADAS
+    if (
+        latitude === "15.171717" &&
+        longitude === "47.818181"
+    ) {
+        result.classList.add("success");
+
+        result.innerHTML = `
+            <h2>Localização identificada.</h2>
+
+            <p>Um registro geográfico correspondente foi localizado.</p>
+
+            <p><strong>LOCALIDADE:</strong> Santa Augusta</p>
+
+            <p>
+                <strong>LATITUDE:</strong>
+                <span class="coordinate">15.171717</span>
+            </p>
+
+            <p>
+                <strong>LONGITUDE:</strong>
+                <span class="coordinate">47.818181</span>
+            </p>
+
+            <p>Registro recuperado com sucesso.</p>
+        `;
+
+        return;
+    }
+
+    // QUALQUER OUTRA COMBINAÇÃO
+    result.classList.add("error");
+
+    result.innerHTML = `
+        <h2>Registro não localizado.</h2>
+        <p>
+            Não foi possível encontrar uma correspondência
+            para os dados informados.
+        </p>
+        <p>Verifique as coordenadas e tente novamente.</p>
+    `;
+});
+</script>
+
+</body>
+</html>
