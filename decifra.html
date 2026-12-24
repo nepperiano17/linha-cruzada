@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decifra | Linha Cruzada</title>
+<style>
+:root {
+ --bg:#0b1016;--panel:#121b25;--panel2:#172330;
+ --border:#293846;--text:#e2e9ef;--muted:#8495a4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top left,#1a2937,transparent 42%),var(--bg);
+ color:var(--text);font:14px Arial,Helvetica,sans-serif;
+}
+.container{max-width:1200px;margin:auto;padding:30px 22px 60px}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--border);padding-bottom:18px;
+}
+.brand{font-weight:bold;letter-spacing:2px}
+.navlinks{display:flex;gap:20px}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:12px}
+.navlinks a.active{color:#e5edf4}
+header{padding:38px 0 25px}
+.eyebrow{color:#8da4b7;font-size:10px;letter-spacing:2px}
+h1{font-size:40px;font-weight:500;margin:9px 0}
+.subtitle{color:var(--muted);line-height:1.7;max-width:720px}
+.warning{
+ margin-top:20px;padding:14px;background:var(--panel);
+ border:1px solid var(--border);border-radius:6px;
+ color:#aab8c4;font-size:12px;line-height:1.6;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.stat{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:7px}
+.stat strong{display:block;font-size:25px;font-weight:500}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.section-title{font-size:18px;font-weight:500;margin:32px 0 14px}
+.comments{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.comment{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:17px;line-height:1.7}
+.comment-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#263747;color:#c7d6e2;font-size:11px}
+.author{font-weight:bold}.comment-date{margin-left:auto;color:var(--muted);font-size:10px}
+.comment p{margin:0;color:#bdc9d3;font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select{background:#0b1219;color:var(--text);border:1px solid #30404e;border-radius:5px;padding:11px;font:inherit}
+input{flex:1;min-width:220px}
+.result{color:var(--muted);font-size:11px;align-self:center}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:7px;background:#0e161e}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th{background:#17232e;color:#9eafbd;text-align:left;padding:14px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+td{padding:13px 12px;border-top:1px solid #202d39}
+tbody tr:hover{background:#17232e}
+.id,.date,.time,.duration{color:#8999a8;white-space:nowrap}
+.user{font-weight:bold;white-space:nowrap}
+.sequence{font-family:Consolas,monospace;letter-spacing:1px;white-space:nowrap;color:#e1eaf1}
+.empty{color:#71818e;font-style:italic}
+.tag{display:inline-block;padding:4px 8px;border:1px solid #40505e;border-radius:20px;font-size:10px;white-space:nowrap}
+.complete{color:#a5c3af;border-color:#476252}
+.partial{color:#d1b78d;border-color:#66563e}
+.none{color:#93a1ad}
+.review{color:#d0a0a0;border-color:#674747}
+.empty-state{display:none;padding:30px;text-align:center;color:var(--muted)}
+footer{margin-top:30px;padding-top:17px;border-top:1px solid var(--border);color:#71818f;font-size:11px}
+@media(max-width:700px){
+ .container{padding:20px 12px 40px}
+ .stats{grid-template-columns:1fr 1fr}
+ .comments{grid-template-columns:1fr}
+ h1{font-size:32px}
+ .navlinks{gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<nav>
+ <div class="brand">LINHA CRUZADA</div>
+ <div class="navlinks">
+  <a href="index.html">Fórum</a>
+  <a href="decifra.html" class="active">Decifra</a>
+ </div>
+</nav>
+
+<header>
+ <div class="eyebrow">ARQUIVO COMUNITÁRIO / ACESSO PÚBLICO</div>
+ <h1>Decifra</h1>
+ <p class="subtitle">
+  Registro colaborativo das chamadas relatadas pelos membros
+  do Linha Cruzada. Esta página reúne transcrições, horários,
+  durações e observações coletadas durante a investigação.
+ </p>
+ <div class="warning">
+  <strong>Nota de organização:</strong> Os dados abaixo foram
+  enviados por diferentes usuários. Nem todos os registros
+  possuem comprovação documental. Divergências foram mantidas
+  para consulta e comparação.
+ </div>
+</header>
+
+<section class="stats">
+ <div class="stat"><strong>25</strong><span>Registros catalogados</span></div>
+ <div class="stat"><strong>20</strong><span>Usuários identificados</span></div>
+ <div class="stat"><strong>05</strong><span>Sequências completas</span></div>
+</section>
+
+<h2 class="section-title">Anotações de D. Vilar</h2>
+
+<section class="comments">
+ <article class="comment">
+  <div class="comment-head">
+   <div class="avatar">DV</div>
+   <span class="author">D. Vilar</span>
+   <span class="comment-date">12/11/2026 · 22:14</span>
+  </div>
+  <p>
+   Atualizei a tabela com os últimos relatos. Ainda existem
+   divergências entre os horários informados e os registros
+   enviados pelos usuários. Estou mantendo as versões originais
+   até conseguir confirmar o que aconteceu.
+  </p>
+ </article>
+
+ <article class="comment">
+  <div class="comment-head">
+   <div class="avatar">DV</div>
+   <span class="author">D. Vilar</span>
+   <span class="comment-date">12/11/2026 · 22:31</span>
+  </div>
+  <p>
+   Cinco sequências completas até agora. Algumas pessoas
+   transcreveram apenas parte da gravação. Não descartem os
+   registros incompletos: pode haver alguma coisa importante
+   justamente no que está faltando.
+  </p>
+ </article>
+
+ <article class="comment">
+  <div class="comment-head">
+   <div class="avatar">DV</div>
+   <span class="author">D. Vilar</span>
+   <span class="comment-date">13/11/2026 · 00:06</span>
+  </div>
+  <p>
+   Uma observação: não confiem cegamente na ordem em que os
+   relatos aparecem aqui. A tabela foi organizada pela data
+   informada pelos usuários, e não necessariamente pela ordem
+   em que as chamadas aconteceram.
+  </p>
+ </article>
+
+ <article class="comment">
+  <div class="comment-head">
+   <div class="avatar">DV</div>
+   <span class="author">D. Vilar</span>
+   <span class="comment-date">13/11/2026 · 00:19</span>
+  </div>
+  <p>
+   Estou tentando comparar a duração das chamadas com as
+   sequências recebidas. Ainda não encontrei uma relação
+   confiável. Se alguém tiver o áudio original, entre em contato.
+  </p>
+ </article>
+</section>
+
+<h2 class="section-title">Registro de chamadas</h2>
+
+<div class="toolbar">
+ <input id="search" type="search" placeholder="Pesquisar usuário, data ou sequência...">
+ <select id="filter">
+  <option value="">Todas as situações</option>
+  <option value="complete">Completa</option>
+  <option value="partial">Incompleta</option>
+  <option value="none">Sem sequência</option>
+  <option value="review">Revisar</option>
+ </select>
+ <span class="result" id="result">25 registros</span>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+ <th>ID</th><th>Usuário</th><th>Data</th><th>Horário</th>
+ <th>Duração</th><th>Sequência registrada</th><th>Situação</th>
+</tr>
+</thead>
+<tbody id="records">
+
+<tr data-status="none"><td class="id">LC-001</td><td class="user">noite_sem_sinal</td><td class="date">17/10/2026</td><td class="time">01:17:00</td><td class="duration">01min 17s</td><td class="empty">Não anotada</td><td><span class="tag none">Sem sequência</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-002</td><td class="user">papelcarbono</td><td class="date">17/10/2026</td><td class="time">08:17:00</td><td class="duration">00min 08s</td><td class="sequence">HIREXMXYGSSVHE</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+<tr data-status="complete"><td class="id">LC-003</td><td class="user">registro_invalido</td><td class="date">17/10/2026</td><td class="time">17:08:00</td><td class="duration">01min 08s</td><td class="sequence">HIREXMXYGSSVHEPE3142</td><td><span class="tag complete">Completa</span></td></tr>
+
+<tr data-status="none"><td class="id">LC-004</td><td class="user">Marta_76</td><td class="date">18/10/2026</td><td class="time">09:42:13</td><td class="duration">00min 11s</td><td class="empty">Nenhuma sequência salva</td><td><span class="tag none">Sem sequência</span></td></tr>
+
+<tr data-status="complete"><td class="id">LC-005</td><td class="user">quase_mudo</td><td class="date">18/10/2026</td><td class="time">20:08:00</td><td class="duration">00min 17s</td><td class="sequence">EKPSHIEIRKMXEKEK2413</td><td><span class="tag complete">Completa</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-006</td><td class="user">ArquivoMorto</td><td class="date">19/10/2026</td><td class="time">11:06:51</td><td class="duration">00min 09s</td><td class="sequence">VPLXELEYKLELY</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+<tr data-status="review"><td class="id">LC-007</td><td class="user">linha_ocupada</td><td class="date">19/10/2026</td><td class="time">14:32:08</td><td class="duration">01min 42s</td><td class="sequence">Registro duplicado em dois aparelhos</td><td><span class="tag review">Revisar</span></td></tr>
+
+<tr data-status="complete"><td class="id">LC-008</td><td class="user">terminal_03</td><td class="date">20/10/2026</td><td class="time">06:54:00</td><td class="duration">00min 23s</td><td class="sequence">VPLXELEYKLELYHIH4321</td><td><span class="tag complete">Completa</span></td></tr>
+
+<tr data-status="none"><td class="id">LC-009</td><td class="user">sinal_fraco</td><td class="date">20/10/2026</td><td class="time">22:19:44</td><td class="duration">00min 06s</td><td class="empty">Áudio não recuperado</td><td><span class="tag none">Sem sequência</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-010</td><td class="user">eco_distante</td><td class="date">21/10/2026</td><td class="time">03:17:26</td><td class="duration">00min 13s</td><td class="sequence">XTWMEIBEREPX</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+<tr data-status="complete"><td class="id">LC-011</td><td class="user">antigo_funcionario</td><td class="date">21/10/2026</td><td class="time">20:08:00</td><td class="duration">00min 17s</td><td class="sequence">XTWMEIBEREPXQTPI1324</td><td><span class="tag complete">Completa</span></td></tr>
+
+<tr data-status="review"><td class="id">LC-012</td><td class="user">frequencia_am</td><td class="date">22/10/2026</td><td class="time">07:61:02</td><td class="duration">00min 18s</td><td class="sequence">Horário anotado fora do padrão</td><td><span class="tag review">Revisar</span></td></tr>
+
+<tr data-status="none"><td class="id">LC-013</td><td class="user">d_vilar</td><td class="date">22/10/2026</td><td class="time">12:03:19</td><td class="duration">00min 07s</td><td class="empty">Sem transcrição disponível</td><td><span class="tag none">Sem sequência</span></td></tr>
+
+<tr data-status="complete"><td class="id">LC-014</td><td class="user">caderno_azul</td><td class="date">23/10/2026</td><td class="time">01:17:00</td><td class="duration">01min 17s</td><td class="sequence">GIVIJSRXIGEVGSQE4231</td><td><span class="tag complete">Completa</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-015</td><td class="user">linha_404</td><td class="date">23/10/2026</td><td class="time">16:48:51</td><td class="duration">00min 21s</td><td class="sequence">GIVIJSRXIGEV</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+<tr data-status="none"><td class="id">LC-016</td><td class="user">sem_retorno</td><td class="date">24/10/2026</td><td class="time">10:11:09</td><td class="duration">00min 05s</td><td class="empty">Não conseguiu ouvir</td><td><span class="tag none">Sem sequência</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-017</td><td class="user">arquivo_morto2</td><td class="date">25/10/2026</td><td class="time">18:27:31</td><td class="duration">00min 14s</td><td class="sequence">EKPSHIEIRKMX</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+<tr data-status="review"><td class="id">LC-018</td><td class="user">olho_de_vidro</td><td class="date">26/10/2026</td><td class="time">02:17:00</td><td class="duration">00min 08s</td><td class="sequence">Duas versões diferentes no relato</td><td><span class="tag review">Revisar</span></td></tr>
+
+<tr data-status="none"><td class="id">LC-019</td><td class="user">madrugada_azul</td><td class="date">27/10/2026</td><td class="time">04:51:33</td><td class="duration">00min 10s</td><td class="empty">Registro apagado pelo usuário</td><td><span class="tag none">Sem sequência</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-020</td><td class="user">antena_quebrada</td><td class="date">28/10/2026</td><td class="time">13:09:42</td><td class="duration">00min 19s</td><td class="sequence">VPLXELEYKLE</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+<tr data-status="review"><td class="id">LC-021</td><td class="user">circuito_fechado</td><td class="date">29/10/2026</td><td class="time">23:17:00</td><td class="duration">00min 17s</td><td class="sequence">Data diverge do histórico da operadora</td><td><span class="tag review">Revisar</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-022</td><td class="user">papelcarbono2</td><td class="date">30/10/2026</td><td class="time">08:17:00</td><td class="duration">00min 08s</td><td class="sequence">XTWMEIBEREPXQ</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+<tr data-status="none"><td class="id">LC-023</td><td class="user">fora_de_area</td><td class="date">31/10/2026</td><td class="time">19:44:12</td><td class="duration">00min 04s</td><td class="empty">Apenas chamada perdida</td><td><span class="tag none">Sem sequência</span></td></tr>
+
+<tr data-status="review"><td class="id">LC-024</td><td class="user">observador_17</td><td class="date">02/11/2026</td><td class="time">12:70:00</td><td class="duration">00min 17s</td><td class="sequence">Minuto incompatível com o registro original</td><td><span class="tag review">Revisar</span></td></tr>
+
+<tr data-status="partial"><td class="id">LC-025</td><td class="user">sinal_perdido</td><td class="date">04/11/2026</td><td class="time">21:36:05</td><td class="duration">00min 12s</td><td class="sequence">HIREXMXYGSSVHEP</td><td><span class="tag partial">Incompleta</span></td></tr>
+
+</tbody>
+</table>
+<div class="empty-state" id="empty">Nenhum registro encontrado.</div>
+</div>
+
+<footer>
+ LINHA CRUZADA — Arquivo comunitário não oficial<br>
+ Última atualização: 13/11/2026
+</footer>
+</div>
+
+<script>
+const search=document.getElementById('search');
+const filter=document.getElementById('filter');
+const rows=[...document.querySelectorAll('#records tr')];
+const result=document.getElementById('result');
+const empty=document.getElementById('empty');
+
+function updateTable(){
+ const query=search.value.toLowerCase().trim();
+ const selected=filter.value;
+ let count=0;
+
+ rows.forEach(row=>{
+  const textMatch=row.innerText.toLowerCase().includes(query);
+  const statusMatch=!selected||row.dataset.status===selected;
+  const visible=textMatch&&statusMatch;
+  row.style.display=visible?'':'none';
+  if(visible)count++;
+ });
+
+ result.textContent=`Exibindo ${count} de ${rows.length} registros`;
+ empty.style.display=count?'none':'block';
+}
+
+search.addEventListener('input',updateTable);
+filter.addEventListener('change',updateTable);
+</script>
+</body>
+</html>
