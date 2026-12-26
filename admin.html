@@ -16,6 +16,7 @@ h1{font-size:30px;font-weight:500;margin:30px 0 8px}
 h2{font-size:16px;font-weight:500;margin:0 0 18px}
 label{display:block;color:#9eafbd;font-size:10px;letter-spacing:1.3px;margin:17px 0 7px;text-transform:uppercase}
 input,textarea{width:100%;background:#0b1219;color:var(--text);border:1px solid #30404e;border-radius:5px;padding:12px;font:14px Arial}
+.preview{display:block;max-width:100%;max-height:260px;object-fit:contain;margin-top:12px;border:1px solid var(--border);border-radius:5px;background:#080d12}.preview.hidden{display:none}
 textarea{min-height:115px;resize:vertical;line-height:1.6}
 button{border:1px solid #607487;background:#263747;color:#edf3f7;border-radius:5px;padding:12px 17px;font-weight:bold;cursor:pointer;margin-top:18px}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -60,19 +61,25 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <div>
         <label for="doc1Title">Título do documento 1</label>
         <input id="doc1Title" maxlength="140" placeholder="Título do primeiro arquivo">
-        <label for="doc1Body">Conteúdo do documento 1</label>
-        <textarea id="doc1Body" maxlength="10000" placeholder="Conteúdo liberado no arquivo 1."></textarea>
+        <label for="doc1File">Imagem PNG do documento 1</label>
+        <input id="doc1File" type="file" accept="image/png,.png">
+        <img id="doc1Preview" class="preview hidden" alt="Prévia do documento 1">
       </div>
       <div>
         <label for="doc2Title">Título do documento 2</label>
         <input id="doc2Title" maxlength="140" placeholder="Título do segundo arquivo">
-        <label for="doc2Body">Conteúdo do documento 2</label>
-        <textarea id="doc2Body" maxlength="10000" placeholder="Conteúdo liberado no arquivo 2."></textarea>
+        <label for="doc2File">Imagem PNG do documento 2</label>
+        <input id="doc2File" type="file" accept="image/png,.png">
+        <img id="doc2Preview" class="preview hidden" alt="Prévia do documento 2">
       </div>
     </div>
 
     <div class="warning">A publicação é global e permanente. Depois de ativada, o evento não poderá ser publicado novamente por este painel. Revise todos os campos antes de continuar.</div>
-    <button id="publishButton" disabled>PUBLICAR EVENTO PARA TODOS</button>
+    <button id="publishButton" disabled>PUBLICAR EVENTO OFICIAL PARA TODOS</button>
+    <div class="warning" style="border-left-color:#8ca4b8;background:#151e27;color:#c4d0da">
+      Teste independente: publica um relato fictício e dois documentos marcados como TESTE. Ele usa uma tabela separada e não consome a publicação oficial.
+    </div>
+    <button id="testButton" disabled class="secondary">PUBLICAR EVENTO ALEATÓRIO DE TESTE</button>
     <button id="logoutButton" class="secondary">Sair</button>
     <div class="status" id="eventStatus" aria-live="polite"></div>
   </section>
@@ -91,6 +98,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   const eventStatus = document.getElementById("eventStatus");
   const loginButton = document.getElementById("loginButton");
   const publishButton = document.getElementById("publishButton");
+  const testButton = document.getElementById("testButton");
   let client = null;
 
   if (!configured) {
@@ -114,7 +122,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
       eventStatus.textContent = "O evento já foi ativado. Não é possível publicá-lo novamente por este painel.";
     } else {
       publishButton.disabled = false;
-      eventStatus.textContent = "Evento ainda não publicado. Você pode preparar e ativar quando desejar.";
+      eventStatus.textContent = "Evento oficial ainda não publicado. Você pode preparar e ativar quando desejar.";
+    }
+
+    const { data: testData, error: testError } = await client.from("linha_cruzada_test_event")
+      .select("published").eq("id", 1).maybeSingle();
+    if (testError) {
+      testButton.disabled = true;
+      testButton.textContent = "TESTE AINDA NÃO CONFIGURADO";
+      eventStatus.textContent += "\\nPara habilitar o teste, execute supabase-test-event.sql no SQL Editor.";
+    } else if (testData && testData.published) {
+      testButton.disabled = true;
+      testButton.textContent = "EVENTO DE TESTE JÁ PUBLICADO";
+    } else {
+      testButton.disabled = false;
+      testButton.textContent = "PUBLICAR EVENTO ALEATÓRIO DE TESTE";
     }
   }
 
@@ -129,6 +151,23 @@ button:disabled{opacity:.45;cursor:not-allowed}
       loginPanel.classList.remove("hidden");
     }
   }
+
+  [1, 2].forEach(number => {
+    const input = document.getElementById(`doc${number}File`);
+    const preview = document.getElementById(`doc${number}Preview`);
+    input.addEventListener("change", () => {
+      const file = input.files[0];
+      if (!file) { preview.removeAttribute("src"); preview.classList.add("hidden"); return; }
+      if (file.type !== "image/png" && !file.name.toLowerCase().endsWith(".png")) {
+        input.value = "";
+        preview.removeAttribute("src"); preview.classList.add("hidden");
+        eventStatus.textContent = "Selecione somente arquivos PNG.";
+        return;
+      }
+      preview.src = URL.createObjectURL(file);
+      preview.classList.remove("hidden");
+    });
+  });
 
   loginButton.addEventListener("click", async () => {
     loginButton.disabled = true;
@@ -147,35 +186,119 @@ button:disabled{opacity:.45;cursor:not-allowed}
   });
 
   publishButton.addEventListener("click", async () => {
+    const files = [document.getElementById("doc1File").files[0], document.getElementById("doc2File").files[0]];
     const payload = {
       user_name: document.getElementById("userName").value.trim(),
       post_title: document.getElementById("postTitle").value.trim(),
       post_body: document.getElementById("postBody").value.trim(),
       documents: [
-        { title: document.getElementById("doc1Title").value.trim(), body: document.getElementById("doc1Body").value.trim() },
-        { title: document.getElementById("doc2Title").value.trim(), body: document.getElementById("doc2Body").value.trim() }
+        { title: document.getElementById("doc1Title").value.trim() },
+        { title: document.getElementById("doc2Title").value.trim() }
       ]
     };
 
     if (!payload.user_name || !payload.post_title || !payload.post_body ||
-        payload.documents.some(d => !d.title || !d.body)) {
-      eventStatus.textContent = "Preencha todos os campos antes de publicar.";
+        payload.documents.some((d, i) => !d.title || !files[i])) {
+      eventStatus.textContent = "Preencha os dados do evento e selecione as duas imagens PNG.";
       return;
+    }
+    for (const file of files) {
+      if (file.type !== "image/png" && !file.name.toLowerCase().endsWith(".png")) {
+        eventStatus.textContent = "Os dois arquivos precisam estar no formato PNG.";
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        eventStatus.textContent = "Cada imagem deve ter no máximo 10 MB.";
+        return;
+      }
     }
 
     const confirmed = window.confirm("Confirmar a publicação global? Todos os jogadores verão o evento imediatamente.");
     if (!confirmed) return;
 
     publishButton.disabled = true;
-    eventStatus.textContent = "Publicando evento...";
+    eventStatus.textContent = "Enviando as imagens para o armazenamento...";
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const safeName = files[i].name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const storagePath = `eventos/${Date.now()}-${i + 1}-${safeName}`;
+        const { error: uploadError } = await client.storage
+          .from("linha-cruzada-documentos")
+          .upload(storagePath, files[i], { contentType: "image/png", upsert: false });
+        if (uploadError) throw uploadError;
+        const { data: publicData } = client.storage
+          .from("linha-cruzada-documentos").getPublicUrl(storagePath);
+        payload.documents[i].image_url = publicData.publicUrl;
+        payload.documents[i].file_name = files[i].name;
+      }
+    } catch (uploadError) {
+      eventStatus.textContent = "Não foi possível enviar as imagens: " + uploadError.message + "\nO evento não foi publicado.";
+      publishButton.disabled = false;
+      return;
+    }
+
+    eventStatus.textContent = "Imagens enviadas. Publicando o evento...";
     const { error } = await client.rpc("publish_linha_cruzada_event", { p_payload: payload });
     if (error) {
-      eventStatus.textContent = "A publicação não foi concluída: " + error.message;
+      eventStatus.textContent = "As imagens foram enviadas, mas a publicação não foi concluída: " + error.message;
       await refreshState();
       return;
     }
     publishButton.textContent = "EVENTO PUBLICADO";
     eventStatus.textContent = "Evento publicado. As páginas abertas receberão a atualização e os próximos visitantes também verão o conteúdo.";
+  });
+
+  testButton.addEventListener("click", async () => {
+    const files = [document.getElementById("doc1File").files[0], document.getElementById("doc2File").files[0]];
+    const testPayload = {
+      user_name: "cafe_sem_acucar",
+      post_title: "O fórum está carregando mais devagar para alguém?",
+      post_body: "Boa noite. Entrei agora e percebi que algumas páginas demoraram um pouco para abrir. Pode ser minha internet, mas resolvi perguntar se mais alguém notou isso. De qualquer forma, parece estar tudo funcionando.",
+      documents: [
+        { title: document.getElementById("doc1Title").value.trim() || "Documento de teste 1" },
+        { title: document.getElementById("doc2Title").value.trim() || "Documento de teste 2" }
+      ]
+    };
+    if (files.some(file => !file)) {
+      eventStatus.textContent = "Selecione as duas imagens PNG antes de publicar o teste.";
+      return;
+    }
+    for (const file of files) {
+      if ((file.type !== "image/png" && !file.name.toLowerCase().endsWith(".png")) || file.size > 10 * 1024 * 1024) {
+        eventStatus.textContent = "Use dois arquivos PNG, com no máximo 10 MB cada.";
+        return;
+      }
+    }
+    const confirmed = window.confirm("Publicar um evento fictício de TESTE no fórum público? Ele será visível para quem acessar o site, mas ficará separado do evento oficial.");
+    if (!confirmed) return;
+
+    testButton.disabled = true;
+    eventStatus.textContent = "Enviando as imagens de teste...";
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const safeName = files[i].name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const storagePath = `testes/${Date.now()}-${i + 1}-${safeName}`;
+        const { error: uploadError } = await client.storage.from("linha-cruzada-documentos")
+          .upload(storagePath, files[i], { contentType: "image/png", upsert: false });
+        if (uploadError) throw uploadError;
+        const { data: publicData } = client.storage.from("linha-cruzada-documentos").getPublicUrl(storagePath);
+        testPayload.documents[i].image_url = publicData.publicUrl;
+        testPayload.documents[i].file_name = files[i].name;
+      }
+    } catch (uploadError) {
+      eventStatus.textContent = "Não foi possível enviar as imagens: " + uploadError.message;
+      testButton.disabled = false;
+      return;
+    }
+    eventStatus.textContent = "Imagens enviadas. Publicando evento de teste...";
+    const { error } = await client.rpc("publish_linha_cruzada_test_event", { p_payload: testPayload });
+    if (error) {
+      eventStatus.textContent = "As imagens foram enviadas, mas o teste não foi publicado: " + error.message;
+      await refreshState();
+      return;
+    }
+    testButton.textContent = "EVENTO DE TESTE PUBLICADO";
+    eventStatus.textContent = "Evento fictício publicado. Confira o fórum e a aba Arquivos; o evento oficial continua disponível.";
   });
 
   document.getElementById("logoutButton").addEventListener("click", async () => {
