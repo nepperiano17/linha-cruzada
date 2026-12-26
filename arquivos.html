@@ -1118,6 +1118,7 @@ footer {
 
         </article>
 
+        <div id="lc-event-documents"></div>
     </section>
 
     <div class="no-results" id="noResults">
@@ -1142,10 +1143,10 @@ footer {
 
 <script>
 const search = document.getElementById("search");
-const documents = document.querySelectorAll(".document");
 const noResults = document.getElementById("noResults");
 
 search.addEventListener("input", function() {
+    const documents = document.querySelectorAll(".document");
     const term = search.value
         .toLowerCase()
         .normalize("NFD")
@@ -1176,5 +1177,8 @@ search.addEventListener("input", function() {
 });
 </script>
 
+
+<script src="supabase-config.js"></script>
+<script src="event-client.js"></script>
 </body>
 </html>

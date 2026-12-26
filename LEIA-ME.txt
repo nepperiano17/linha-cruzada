@@ -1,0 +1,86 @@
+# Linha Cruzada — Evento global
+
+Este pacote mantém as quatro páginas atuais e acrescenta:
+- `event-client.js`: consulta o evento publicado e recebe atualizações em tempo real.
+- `admin.html`: painel reservado com login e um botão de publicação.
+- `supabase-config.js`: local para inserir a URL e a chave publicável do Supabase.
+- `supabase-setup.sql`: cria a tabela, as permissões e a função protegida de publicação.
+
+## O que acontece quando você publica
+1. O novo usuário e a mensagem aparecem no início das discussões do fórum.
+2. O nome do novo usuário aparece como ativo na lista de usuários frequentes.
+3. Os dois documentos são adicionados ao arquivo digital.
+4. Quem já estiver com o site aberto recebe a atualização sem recarregar.
+5. Quem entrar depois também vê o evento, porque o site consulta o estado salvo no Supabase.
+
+Não há cronômetro, timer ou ativação por jogador. A publicação é global e foi desenhada para acontecer uma única vez.
+
+## Parte 1 — Criar o projeto Supabase
+1. Acesse https://supabase.com/ e entre ou crie uma conta.
+2. Crie um projeto novo. Guarde a senha do banco em local seguro.
+3. Espere o projeto terminar de provisionar.
+4. No painel do projeto, abra **SQL Editor**.
+5. Clique em **New query**.
+6. Abra o arquivo `supabase-setup.sql` deste pacote, copie todo o conteúdo, cole no SQL Editor e clique em **Run**.
+7. A consulta deve terminar sem erro.
+
+## Parte 2 — Criar sua conta de administrador
+1. No Supabase, abra **Authentication** → **Users**.
+2. Clique em **Add user** / **Create new user**.
+3. Cadastre seu e-mail e uma senha forte. Se aparecer a opção, confirme/auto-confirme o e-mail para facilitar o primeiro acesso.
+4. Depois de criar, copie o **User UID** dessa conta.
+5. Volte ao **SQL Editor** e execute este comando, substituindo o texto pelo UID copiado:
+
+```sql
+insert into public.linha_cruzada_event_admins (user_id)
+values ('COLE_AQUI_O_USER_UID');
+```
+
+Essa etapa é essencial: somente esse UID recebe permissão administrativa no servidor.
+
+## Parte 3 — Copiar as credenciais públicas do projeto
+1. No Supabase, abra **Project Settings** → **API** (em algumas versões, **Data API** ou **API Keys**).
+2. Copie a **Project URL**.
+3. Copie a chave **anon / publishable** do projeto.
+4. Abra `supabase-config.js` no seu computador.
+5. Substitua os dois textos `COLE_AQUI...` pelos valores copiados.
+6. Salve o arquivo.
+
+**Atenção:** use somente a chave `anon`/`publishable` no site. Nunca coloque `service_role`, `secret key` ou senha do banco em nenhum arquivo HTML ou JavaScript.
+
+## Parte 4 — Enviar os arquivos ao GitHub
+1. Abra o repositório `linha-cruzada` no GitHub.
+2. Entre na página principal do repositório.
+3. Clique em **Add file** → **Upload files**.
+4. Envie os quatro HTML atualizados, `admin.html`, `event-client.js` e `supabase-config.js`.
+5. Envie também `supabase-setup.sql` se quiser manter uma cópia de referência no repositório (não é necessário para o site funcionar).
+6. Clique em **Commit changes**.
+7. Aguarde o GitHub Pages publicar as alterações.
+
+Os arquivos precisam ficar todos na raiz do repositório, no mesmo nível de `index.html`.
+
+## Parte 5 — Testar sem publicar o evento
+1. Abra `https://nepperiano17.github.io/linha-cruzada/admin.html`.
+2. Entre com o e-mail e a senha criados no Supabase.
+3. O painel deve informar que o evento ainda não foi publicado.
+4. Abra também o fórum e o arquivo em outra aba. Antes da ativação, o conteúdo novo não deve aparecer.
+
+## Parte 6 — Publicar quando decidir
+1. Entre no painel `admin.html`.
+2. Preencha o nome do novo usuário, título e mensagem.
+3. Preencha o título e o conteúdo dos dois documentos.
+4. Revise tudo com cuidado.
+5. Clique em **PUBLICAR EVENTO PARA TODOS** e confirme.
+
+A publicação é permanente e única. O botão ficará bloqueado depois da ativação. Não há botão de reset no painel para evitar uma ativação acidental duplicada.
+
+## Endereços
+- Fórum: https://nepperiano17.github.io/linha-cruzada/
+- Painel reservado: https://nepperiano17.github.io/linha-cruzada/admin.html
+
+## Observações importantes
+- O endereço do painel não é a proteção. A proteção real é a autenticação e a tabela `linha_cruzada_event_admins`, verificadas pela função no banco.
+- O conteúdo é salvo no Supabase, então não depende de manter o painel aberto.
+- Se a configuração ainda estiver incompleta, as páginas atuais continuam abrindo normalmente; apenas o evento dinâmico não será carregado.
+- O `admin.html` não publica nada sem login e sem autorização cadastrada no banco.
+- Este primeiro pacote é de evento único. Para testar uma nova rodada, será necessário preparar um procedimento administrativo de reset seguro no Supabase, fora do painel público.

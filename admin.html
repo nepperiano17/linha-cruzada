@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel reservado | Linha Cruzada</title>
+<style>
+:root{--bg:#0b1016;--panel:#121b25;--border:#293846;--text:#e2e9ef;--muted:#8495a4;--accent:#b9c8d4;--danger:#b77f7f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top left,#1a2937,transparent 42%),var(--bg);color:var(--text);font:14px Arial,sans-serif;min-height:100vh}
+main{max-width:850px;margin:50px auto;padding:0 20px 60px}
+.brand{font-size:12px;letter-spacing:3px;color:#aebdca;border-bottom:1px solid var(--border);padding-bottom:18px}
+h1{font-size:30px;font-weight:500;margin:30px 0 8px}
+.sub{color:var(--muted);line-height:1.7}
+.panel{margin-top:24px;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:22px}
+h2{font-size:16px;font-weight:500;margin:0 0 18px}
+label{display:block;color:#9eafbd;font-size:10px;letter-spacing:1.3px;margin:17px 0 7px;text-transform:uppercase}
+input,textarea{width:100%;background:#0b1219;color:var(--text);border:1px solid #30404e;border-radius:5px;padding:12px;font:14px Arial}
+textarea{min-height:115px;resize:vertical;line-height:1.6}
+button{border:1px solid #607487;background:#263747;color:#edf3f7;border-radius:5px;padding:12px 17px;font-weight:bold;cursor:pointer;margin-top:18px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:transparent;border-color:var(--border);color:var(--muted)}
+.status{margin-top:15px;color:var(--muted);line-height:1.6;white-space:pre-wrap}
+.warning{border-left:3px solid #9b7777;padding:12px 14px;background:#1a171a;color:#c9b6b6;line-height:1.6;margin-top:18px;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hidden{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:1fr}main{margin-top:25px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">LINHA CRUZADA / ÁREA RESTRITA</div>
+  <h1>Painel de administração</h1>
+  <p class="sub">Área privada para publicar o evento global. A publicação ficará visível para todos os visitantes do fórum, inclusive quem acessar o site posteriormente.</p>
+
+  <section class="panel" id="loginPanel">
+    <h2>Autenticação do administrador</h2>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" placeholder="E-mail cadastrado no Supabase">
+    <label for="password">Senha</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Senha da conta administrativa">
+    <button id="loginButton">Entrar</button>
+    <div class="status" id="loginStatus" aria-live="polite"></div>
+  </section>
+
+  <section class="panel hidden" id="eventPanel">
+    <h2>Preparar publicação</h2>
+    <p class="sub">Preencha o nome do novo usuário, a publicação que aparecerá no fórum e os dois documentos que serão liberados simultaneamente.</p>
+
+    <label for="userName">Nome do novo usuário</label>
+    <input id="userName" maxlength="40" placeholder="Ex.: usuario_desconhecido">
+
+    <label for="postTitle">Título da publicação</label>
+    <input id="postTitle" maxlength="140" placeholder="Título que aparecerá no fórum">
+
+    <label for="postBody">Mensagem do novo usuário</label>
+    <textarea id="postBody" maxlength="5000" placeholder="Escreva aqui a mensagem que será publicada."></textarea>
+
+    <div class="grid">
+      <div>
+        <label for="doc1Title">Título do documento 1</label>
+        <input id="doc1Title" maxlength="140" placeholder="Título do primeiro arquivo">
+        <label for="doc1Body">Conteúdo do documento 1</label>
+        <textarea id="doc1Body" maxlength="10000" placeholder="Conteúdo liberado no arquivo 1."></textarea>
+      </div>
+      <div>
+        <label for="doc2Title">Título do documento 2</label>
+        <input id="doc2Title" maxlength="140" placeholder="Título do segundo arquivo">
+        <label for="doc2Body">Conteúdo do documento 2</label>
+        <textarea id="doc2Body" maxlength="10000" placeholder="Conteúdo liberado no arquivo 2."></textarea>
+      </div>
+    </div>
+
+    <div class="warning">A publicação é global e permanente. Depois de ativada, o evento não poderá ser publicado novamente por este painel. Revise todos os campos antes de continuar.</div>
+    <button id="publishButton" disabled>PUBLICAR EVENTO PARA TODOS</button>
+    <button id="logoutButton" class="secondary">Sair</button>
+    <div class="status" id="eventStatus" aria-live="polite"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(() => {
+  const configured = window.LC_SUPABASE_URL && window.LC_SUPABASE_ANON_KEY &&
+    !window.LC_SUPABASE_URL.includes("COLE_AQUI") &&
+    !window.LC_SUPABASE_ANON_KEY.includes("COLE_AQUI");
+  const loginPanel = document.getElementById("loginPanel");
+  const eventPanel = document.getElementById("eventPanel");
+  const loginStatus = document.getElementById("loginStatus");
+  const eventStatus = document.getElementById("eventStatus");
+  const loginButton = document.getElementById("loginButton");
+  const publishButton = document.getElementById("publishButton");
+  let client = null;
+
+  if (!configured) {
+    loginStatus.textContent = "Antes de entrar, configure a URL e a chave publicável no arquivo supabase-config.js.";
+    loginButton.disabled = true;
+    return;
+  }
+
+  client = window.supabase.createClient(window.LC_SUPABASE_URL, window.LC_SUPABASE_ANON_KEY);
+
+  async function refreshState() {
+    const { data, error } = await client.from("linha_cruzada_event")
+      .select("published").eq("id", 1).maybeSingle();
+    if (error) {
+      eventStatus.textContent = "Não foi possível consultar o estado do evento: " + error.message;
+      return;
+    }
+    if (data && data.published) {
+      publishButton.disabled = true;
+      publishButton.textContent = "EVENTO JÁ PUBLICADO";
+      eventStatus.textContent = "O evento já foi ativado. Não é possível publicá-lo novamente por este painel.";
+    } else {
+      publishButton.disabled = false;
+      eventStatus.textContent = "Evento ainda não publicado. Você pode preparar e ativar quando desejar.";
+    }
+  }
+
+  async function showSession() {
+    const { data } = await client.auth.getSession();
+    if (data.session) {
+      loginPanel.classList.add("hidden");
+      eventPanel.classList.remove("hidden");
+      await refreshState();
+    } else {
+      eventPanel.classList.add("hidden");
+      loginPanel.classList.remove("hidden");
+    }
+  }
+
+  loginButton.addEventListener("click", async () => {
+    loginButton.disabled = true;
+    loginStatus.textContent = "Verificando acesso...";
+    const { error } = await client.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
+    loginButton.disabled = false;
+    if (error) {
+      loginStatus.textContent = "Não foi possível entrar. Confira o e-mail e a senha.";
+      return;
+    }
+    loginStatus.textContent = "";
+    await showSession();
+  });
+
+  publishButton.addEventListener("click", async () => {
+    const payload = {
+      user_name: document.getElementById("userName").value.trim(),
+      post_title: document.getElementById("postTitle").value.trim(),
+      post_body: document.getElementById("postBody").value.trim(),
+      documents: [
+        { title: document.getElementById("doc1Title").value.trim(), body: document.getElementById("doc1Body").value.trim() },
+        { title: document.getElementById("doc2Title").value.trim(), body: document.getElementById("doc2Body").value.trim() }
+      ]
+    };
+
+    if (!payload.user_name || !payload.post_title || !payload.post_body ||
+        payload.documents.some(d => !d.title || !d.body)) {
+      eventStatus.textContent = "Preencha todos os campos antes de publicar.";
+      return;
+    }
+
+    const confirmed = window.confirm("Confirmar a publicação global? Todos os jogadores verão o evento imediatamente.");
+    if (!confirmed) return;
+
+    publishButton.disabled = true;
+    eventStatus.textContent = "Publicando evento...";
+    const { error } = await client.rpc("publish_linha_cruzada_event", { p_payload: payload });
+    if (error) {
+      eventStatus.textContent = "A publicação não foi concluída: " + error.message;
+      await refreshState();
+      return;
+    }
+    publishButton.textContent = "EVENTO PUBLICADO";
+    eventStatus.textContent = "Evento publicado. As páginas abertas receberão a atualização e os próximos visitantes também verão o conteúdo.";
+  });
+
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    await client.auth.signOut();
+    await showSession();
+  });
+
+  client.auth.onAuthStateChange(() => showSession());
+  showSession();
+})();
+</script>
+</body>
+</html>
