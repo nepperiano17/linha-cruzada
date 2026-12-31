@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lendas Urbanas | Linha Cruzada</title>
+
+<style>
+:root {
+ --bg:#0b1016;
+ --panel:#121b25;
+ --panel2:#172330;
+ --border:#293846;
+ --text:#e2e9ef;
+ --muted:#8495a4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top left,#1a2937,transparent 42%),var(--bg);
+ color:var(--text);
+ font:14px Arial,Helvetica,sans-serif;
+}
+.container{max-width:1100px;margin:auto;padding:30px 22px 60px}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--border);padding-bottom:18px;
+}
+.brand{font-weight:bold;letter-spacing:2px}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:12px}
+.navlinks a.active{color:#e5edf4}
+header{padding:38px 0 25px}
+.eyebrow{color:#8da4b7;font-size:10px;letter-spacing:2px}
+h1{font-size:40px;font-weight:500;margin:9px 0}
+.subtitle{color:var(--muted);line-height:1.7;max-width:720px}
+.notice{
+ margin-top:20px;padding:15px;background:var(--panel);
+ border:1px solid var(--border);border-radius:6px;
+ color:#aab8c4;font-size:12px;line-height:1.7;
+}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+input,select{
+ background:#0b1219;color:var(--text);
+ border:1px solid #30404e;border-radius:5px;
+ padding:12px;font:inherit;
+}
+input{flex:1;min-width:220px}
+.result{color:var(--muted);font-size:11px;align-self:center}
+.posts{display:grid;gap:15px}
+.post{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:7px;padding:22px;
+}
+.post-top{
+ display:flex;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-bottom:13px;
+}
+.category{
+ color:#9aafc0;font-size:10px;
+ letter-spacing:1.5px;text-transform:uppercase;
+}
+.date{color:var(--muted);font-size:11px}
+.post h2{font-size:21px;font-weight:500;margin:8px 0 12px}
+.meta{font-size:11px;color:var(--muted);margin-bottom:15px}
+.post p{color:#bdc9d3;line-height:1.8;margin:10px 0}
+.post .excerpt{color:#d5dfe7}
+.readmore{
+ display:inline-block;margin-top:13px;
+ padding:9px 13px;border:1px solid #405363;
+ border-radius:4px;color:#cbd8e2;
+ background:#172330;cursor:pointer;
+ font-size:11px;
+}
+.details{display:none;border-top:1px solid var(--border);margin-top:18px;padding-top:15px}
+.details.open{display:block}
+.comments{margin-top:20px}
+.comments h3{
+ font-size:12px;font-weight:500;
+ color:#9aafc0;letter-spacing:1px;
+ text-transform:uppercase;margin-bottom:12px;
+}
+.comment{
+ border-left:2px solid #344858;
+ padding:9px 13px;margin:10px 0;
+ background:#101923;
+}
+.comment strong{font-size:12px;color:#d7e1e9}
+.comment time{font-size:10px;color:var(--muted);margin-left:8px}
+.comment p{font-size:12px;margin:6px 0;color:#aebbc6}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted)}
+footer{
+ margin-top:35px;padding-top:17px;
+ border-top:1px solid var(--border);
+ color:#71818f;font-size:11px;
+}
+@media(max-width:700px){
+ .container{padding:20px 12px 40px}
+ h1{font-size:32px}
+ .navlinks{gap:10px}
+ .post{padding:17px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+ <div class="brand">LINHA CRUZADA</div>
+ <div class="navlinks">
+  <a href="index.html">Fórum</a>
+  <a href="decifra.html">Planilhas</a>
+  <a href="coordenadas.html">Coordenadas</a>
+  <a href="arquivos.html">Arquivos</a>
+  <a href="lendas.html" class="active">Lendas Urbanas</a>
+ </div>
+</nav>
+
+<header>
+ <div class="eyebrow">ARQUIVO COMUNITÁRIO / RELATOS E LENDAS</div>
+ <h1>Lendas Urbanas</h1>
+ <p class="subtitle">
+  Histórias, relatos e acontecimentos compartilhados pela comunidade.
+  Alguns são conhecidos há décadas. Outros continuam sem explicação.
+ </p>
+
+ <div class="notice">
+  <strong>Nota da administração:</strong>
+  Esta seção reúne histórias encontradas na internet e relatos
+  enviados por usuários. A veracidade das publicações não é
+  responsabilidade da administração do Linha Cruzada.
+  O conteúdo foi mantido para fins de registro e discussão.
+ </div>
+</header>
+
+<div class="toolbar">
+ <input id="search" type="search" placeholder="Pesquisar lendas...">
+ <select id="filter">
+  <option value="all">Todas as categorias</option>
+  <option value="jogos">Jogos</option>
+  <option value="internet">Internet</option>
+  <option value="desaparecimentos">Desaparecimentos</option>
+ </select>
+ <span class="result" id="result">4 publicações</span>
+</div>
+
+<section class="posts" id="posts">
+
+<!-- LENDA 1 -->
+<article class="post" data-category="jogos">
+ <div class="post-top">
+  <span class="category">JOGOS / RELATO ANTIGO</span>
+  <span class="date">08/06/2024</span>
+ </div>
+ <h2>Zelda e o menino que morreu afogado</h2>
+ <div class="meta">Publicado por: cartucho_velho · 12 respostas</div>
+
+ <p class="excerpt">
+  Uma história associada à franquia The Legend of Zelda conta
+  sobre um menino que teria morrido afogado e cuja tragédia
+  estaria ligada a uma experiência com o jogo.
+ </p>
+
+ <div class="details">
+  <p>
+   A lenda circula em diferentes versões pela internet. Em algumas
+   delas, o relato começa com a descoberta de uma cópia usada de
+   um jogo da série Zelda. O antigo proprietário teria deixado
+   mensagens estranhas, referências a uma criança e avisos que
+   pareciam não fazer sentido.
+  </p>
+  <p>
+   Com o passar dos anos, a história ganhou novas versões,
+   misturando elementos de jogos assombrados, acidentes e
+   supostos acontecimentos reais. Até hoje, não existe uma
+   versão única ou uma comprovação para o relato.
+  </p>
+
+  <div class="comments">
+   <h3>Comentários</h3>
+   <div class="comment">
+    <strong>save_corrompido</strong><time>08/06/2024 · 14:22</time>
+    <p>Já vi essa história em um fórum antigo. Cada pessoa conta de um jeito.</p>
+   </div>
+   <div class="comment">
+    <strong>mariogamer98</strong><time>08/06/2024 · 15:03</time>
+    <p>É uma daquelas histórias que parecem verdade quando você é criança.</p>
+   </div>
+   <div class="comment">
+    <strong>cartucho_velho</strong><time>08/06/2024 · 15:41</time>
+    <p>O interessante é justamente como ela foi mudando com o tempo.</p>
+   </div>
+  </div>
+ </div>
+
+ <button class="readmore" type="button">Ler publicação completa ↓</button>
+</article>
+
+<!-- LENDA 2 -->
+<article class="post" data-category="internet">
+ <div class="post-top">
+  <span class="category">CREEPYPASTA / MÍDIA PERDIDA</span>
+  <span class="date">19/09/2024</span>
+ </div>
+ <h2>Bob Esponja: o episódio perdido</h2>
+ <div class="meta">Publicado por: fita_vhs · 27 respostas</div>
+
+ <p class="excerpt">
+  Um suposto episódio de Bob Esponja teria sido produzido,
+  mas nunca exibido oficialmente. Quem afirma ter assistido
+  descreve uma transmissão muito diferente do desenho habitual.
+ </p>
+
+ <div class="details">
+  <p>
+   A história acompanha relatos de pessoas que afirmam ter
+   encontrado uma gravação de um episódio desconhecido do
+   desenho. O arquivo não teria título, número de temporada
+   ou qualquer identificação oficial.
+  </p>
+  <p>
+   Nas versões mais conhecidas, o episódio começa normalmente,
+   mas aos poucos apresenta cenas desconfortáveis, diálogos
+   sem sentido e momentos de silêncio prolongado. A gravação
+   terminaria abruptamente, sem os créditos habituais.
+  </p>
+  <p>
+   Como acontece com muitas creepypastas sobre desenhos
+   animados, não há evidência confiável de que esse episódio
+   tenha existido. Ainda assim, a história continua sendo
+   compartilhada em fóruns e vídeos.
+  </p>
+
+  <div class="comments">
+   <h3>Comentários</h3>
+   <div class="comment">
+    <strong>fita_vhs</strong><time>19/09/2024 · 20:17</time>
+    <p>Alguém lembra de ter visto alguma coisa parecida na televisão?</p>
+   </div>
+   <div class="comment">
+    <strong>nostalgia_2000</strong><time>19/09/2024 · 20:35</time>
+    <p>Eu tinha medo dessas histórias quando era menor. Principalmente as de desenhos.</p>
+   </div>
+   <div class="comment">
+    <strong>pixel_morto</strong><time>20/09/2024 · 00:12</time>
+    <p>O mais provável é que alguém tenha editado um vídeo e a história cresceu.</p>
+   </div>
+  </div>
+ </div>
+
+ <button class="readmore" type="button">Ler publicação completa ↓</button>
+</article>
+
+<!-- LENDA 3 -->
+<article class="post" data-category="internet">
+ <div class="post-top">
+  <span class="category">CREEPYPASTA / PERSONAGEM</span>
+  <span class="date">03/02/2025</span>
+ </div>
+ <h2>Jeff the Killer</h2>
+ <div class="meta">Publicado por: arquivo_13 · 31 respostas</div>
+
+ <p class="excerpt">
+  Um rosto pálido, um sorriso permanente e uma frase que se
+  tornou conhecida em fóruns e comunidades de terror:
+  a história de Jeff the Killer.
+ </p>
+
+ <div class="details">
+  <p>
+   Jeff the Killer é uma das figuras mais conhecidas das
+   creepypastas. A história ganhou popularidade na internet
+   acompanhada de uma imagem de um rosto humano alterado,
+   com olhos escuros e um sorriso assustador.
+  </p>
+  <p>
+   As versões da narrativa apresentam um jovem que passa por
+   uma sequência de acontecimentos violentos e acaba se
+   transformando em uma figura associada a assassinatos.
+   Com o tempo, diferentes autores criaram suas próprias
+   interpretações da origem do personagem.
+  </p>
+  <p>
+   A origem exata da imagem e as versões da história são
+   frequentemente discutidas. O personagem se tornou parte
+   da cultura das histórias de terror da internet.
+  </p>
+
+  <div class="comments">
+   <h3>Comentários</h3>
+   <div class="comment">
+    <strong>arquivo_13</strong><time>03/02/2025 · 18:04</time>
+    <p>Não importa quantas vezes eu veja essa imagem, ela continua desconfortável.</p>
+   </div>
+   <div class="comment">
+    <strong>old_internet</strong><time>03/02/2025 · 18:29</time>
+    <p>Essa foi uma das primeiras creepypastas que conheci.</p>
+   </div>
+   <div class="comment">
+    <strong>sem_contexto</strong><time>04/02/2025 · 09:10</time>
+    <p>Hoje em dia existem tantas versões que já nem sei qual era a original.</p>
+   </div>
+  </div>
+ </div>
+
+ <button class="readmore" type="button">Ler publicação completa ↓</button>
+</article>
+
+<!-- LENDA 4 -->
+<article class="post" data-category="desaparecimentos">
+ <div class="post-top">
+  <span class="category">DESAPARECIMENTOS / LOCAL NÃO IDENTIFICADO</span>
+  <span class="date">14/10/2026</span>
+ </div>
+ <h2>A cidade que não deveria existir</h2>
+ <div class="meta">Publicado por: mapa_sem_nome · 8 respostas</div>
+
+ <p class="excerpt">
+  Existem lugares que desaparecem com o tempo. Outros parecem
+  nunca ter existido. Esta é a história de uma cidade antiga,
+  mencionada em relatos de navegadores, mapas incompletos e
+  documentos cuja origem ninguém conseguiu determinar.
+ </p>
+
+ <div class="details">
+  <p>
+   Os primeiros relatos sobre a cidade aparecem em registros
+   antigos de origem incerta. Alguns descrevem uma comunidade
+   isolada, construída em uma ilha distante, cuja arquitetura
+   e organização pareciam muito avançadas para a época.
+  </p>
+  <p>
+   Ao longo dos anos, viajantes e pesquisadores teriam tentado
+   localizar o lugar. As descrições, entretanto, raramente
+   coincidiam. Havia mapas que indicavam uma ilha onde outros
+   registravam apenas mar aberto.
+  </p>
+  <p>
+   Algumas histórias afirmam que embarcações chegaram a
+   encontrar a cidade, mas seus tripulantes nunca conseguiram
+   reproduzir o caminho de volta. Outros relatos falam de
+   construções abandonadas, ruas silenciosas e sinais de que
+   seus habitantes partiram às pressas.
+  </p>
+  <p>
+   Não existe consenso sobre sua localização, período histórico
+   ou sequer sobre sua existência. O nome aparece de maneira
+   irregular em registros e relatos atribuídos a diferentes
+   épocas.
+  </p>
+  <p>
+   A publicação foi reunida a partir de relatos enviados por
+   usuários. Até o momento, nenhum documento apresentado
+   conseguiu confirmar a localização da cidade.
+  </p>
+
+  <div class="comments">
+   <h3>Comentários</h3>
+   <div class="comment">
+    <strong>mapa_sem_nome</strong><time>14/10/2026 · 21:08</time>
+    <p>Encontrei referências diferentes ao mesmo lugar. Ainda estou tentando comparar as fontes.</p>
+   </div>
+   <div class="comment">
+    <strong>cartografo_amador</strong><time>14/10/2026 · 21:32</time>
+    <p>Tem algum mapa ou documento que possa ser consultado?</p>
+   </div>
+   <div class="comment">
+    <strong>ArquivoMorto</strong><time>14/10/2026 · 22:01</time>
+    <p>Já vi uma descrição parecida em um livro de relatos marítimos. Não lembro o título.</p>
+   </div>
+   <div class="comment">
+    <strong>D.Vilar</strong><time>15/10/2026 · 08:17</time>
+    <p>Interessante. Você sabe dizer de qual região vieram os primeiros registros?</p>
+   </div>
+   <div class="comment">
+    <strong>mapa_sem_nome</strong><time>15/10/2026 · 09:46</time>
+    <p>Ainda não consegui estabelecer uma origem confiável. Existem muitas versões.</p>
+   </div>
+   <div class="comment">
+    <strong>terminal_03</strong><time>15/10/2026 · 11:20</time>
+    <p>Sem fonte verificável, isso parece mais uma mistura de lendas sobre cidades perdidas.</p>
+   </div>
+  </div>
+ </div>
+
+ <button class="readmore" type="button">Ler publicação completa ↓</button>
+</article>
+
+</section>
+
+<div class="empty" id="empty">
+ Nenhuma publicação encontrada.
+</div>
+
+<footer>
+ LINHA CRUZADA — Arquivo comunitário não oficial<br>
+ Histórias preservadas para consulta e discussão.
+</footer>
+
+</div>
+
+<script>
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+const posts = [...document.querySelectorAll(".post")];
+const result = document.getElementById("result");
+const empty = document.getElementById("empty");
+
+function updatePosts(){
+ const term = search.value.toLowerCase();
+ const category = filter.value;
+ let visible = 0;
+
+ posts.forEach(post => {
+  const matchesText = post.innerText.toLowerCase().includes(term);
+  const matchesCategory = category === "all" ||
+   post.dataset.category === category;
+  const show = matchesText && matchesCategory;
+
+  post.style.display = show ? "" : "none";
+  if(show) visible++;
+ });
+
+ result.textContent = visible + (visible === 1 ?
+  " publicação" : " publicações");
+ empty.style.display = visible ? "none" : "block";
+}
+
+search.addEventListener("input", updatePosts);
+filter.addEventListener("change", updatePosts);
+
+document.querySelectorAll(".readmore").forEach(button => {
+ button.addEventListener("click", () => {
+  const details = button.previousElementSibling;
+  const open = details.classList.toggle("open");
+  button.textContent = open ?
+   "Recolher publicação ↑" :
+   "Ler publicação completa ↓";
+ });
+});
+</script>
+
+</body>
+</html>
